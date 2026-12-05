@@ -116,6 +116,9 @@ jobs:
           sudo apt-get install -y pulseaudio xvfb
           pulseaudio --start --exit-idle-time=-1 --load="module-null-sink sink_name=mochi_test sink_properties=device.description=MochiTest"
           echo "PULSE_SERVER=unix:/run/user/$(id -u)/pulse/native" >> "$GITHUB_ENV"
+      - name: Build React renderer
+        working-directory: desktop
+        run: npx vite build
       - name: Verify real local playback, persistence and UI (Linux)
         working-directory: desktop
         run: xvfb-run -a -s "-screen 0 1920x1080x24" npm run test:desktop
