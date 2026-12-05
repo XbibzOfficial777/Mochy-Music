@@ -10,7 +10,9 @@ const { Library, byteRange } = require('./core.cjs');
 const { Engine } = require('./engine.cjs');
 const { fetchMedia } = require('./media.cjs');
 const root = path.resolve(__dirname, '..');
-const pageUrl = pathToFileURL(path.join(root, 'renderer/index.html')).href;
+// React renderer is built to renderer/dist/ by Vite; renderer/ is the source template.
+const distRenderer = path.join(root, 'renderer/dist');
+const pageUrl = pathToFileURL(path.join(distRenderer, 'index.html')).href;
 const resources = app.isPackaged ? path.join(process.resourcesPath, 'resources') : path.join(root, 'resources');
 const engine = new Engine(path.join(resources, `yt-dlp${process.platform === 'win32' ? '.exe' : ''}`));
 const streams = new Map();

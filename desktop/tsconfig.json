@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "outDir": "./dist/renderer",
+    "rootDir": "./renderer",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["renderer/**/*.ts", "renderer/**/*.tsx"],
+  "exclude": ["node_modules", "tests", "scripts", "dist"]
+}
