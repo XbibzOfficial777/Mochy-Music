@@ -20,7 +20,7 @@ async function launch(profile, files = []) {
     delete env.ELECTRON_RUN_AS_NODE;
     const app = await electron.launch({
         ...(process.env.MOCHI_EXECUTABLE ? { executablePath: process.env.MOCHI_EXECUTABLE } : {}),
-        args: [...(process.env.MOCHI_EXECUTABLE ? [] : [path.resolve('..')]), ...files],
+        args: [...(process.env.MOCHI_EXECUTABLE ? [] : [path.resolve('.')]), ...files],
         env,
         timeout: 60000,
     });
