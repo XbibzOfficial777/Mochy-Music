@@ -26,10 +26,8 @@ async function launch(profile, files = []) {
     });
     currentApp = app;
     const page = await app.firstWindow();
-    if (!MOCHI_ONLINE) await page.route('**/*', route => {
-        const url = route.request().url();
-        if (/^(file|mochi|data|blob):/.test(url)) return route.continue();
-        return route.abort();
+    if (!MOCHI_ONLINE) await page.route('https://*/*', route => {
+        route.abort();
     });
     // Wait for React to mount; if it fails, capture the actual DOM for diagnosis
     try {

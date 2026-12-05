@@ -221,7 +221,7 @@ async function media(request) {
 }
 function createWindow() {
     window = new BrowserWindow({ width: 1280, height: 900, minWidth: 390, minHeight: 620, backgroundColor: '#000000', title: 'Mochi Bibz', icon: path.join(resources, 'icon.png'), autoHideMenuBar: true,
-        webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
+        webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: false } });
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     window.webContents.on('will-navigate', (event, url) => { if (url !== pageUrl) event.preventDefault(); });
     window.loadFile(path.join(distRenderer, 'index.html'));
