@@ -31,8 +31,18 @@ async function launch(profile, files = []) {
         if (/^(file|mochi|data|blob):/.test(url)) return route.continue();
         return route.abort();
     });
-    // Wait for React to mount
-    await expect(page.locator('.app')).toBeVisible({ timeout: 30000 });
+    // Wait for React to mount; if it fails, capture the actual DOM for diagnosis
+    try {
+        await expect(page.locator('.app')).toBeVisible({ timeout: 30000 });
+    } catch (err) {
+        const dom = await page.locator('body').innerHTML().catch(() => '<body>empty</body>');
+        const errors = [];
+        page.on('pageerror', e => errors.push(e.message));
+        await new Promise(r => setTimeout(r, 500));
+        console.error('FATAL: React did not mount. DOM:', dom.slice(0, 2000));
+        if (errors.length) console.error('Page errors:', errors.join('\n'));
+        throw err;
+    }
     await expect(page.getByRole('heading', { name: 'Dengarkan sekarang' })).toBeVisible({ timeout: 15000 });
     return { app, page };
 }
