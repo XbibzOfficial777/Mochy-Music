@@ -49,6 +49,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const audioRef = useRef<HTMLAudioElement>(null);
     const playbackRef = useRef<PlaybackController | null>(null);
 
+    // Load initial library on mount (covers files passed as CLI args in main.cjs)
+    useEffect(() => {
+        window.mochi.library().then(setData).catch(() => {});
+    }, []);
+
     // Initialize playback controller once audio element is mounted
     useEffect(() => {
         if (!audioRef.current || playbackRef.current) return;
