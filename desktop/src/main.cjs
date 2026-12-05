@@ -224,7 +224,7 @@ function createWindow() {
         webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true } });
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     window.webContents.on('will-navigate', (event, url) => { if (url !== pageUrl) event.preventDefault(); });
-    window.loadURL(pageUrl);
+    window.loadFile(path.join(distRenderer, 'index.html'));
 }
 app.whenReady().then(async () => {
     if (!primaryInstance) return;

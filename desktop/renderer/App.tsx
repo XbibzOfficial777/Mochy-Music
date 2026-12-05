@@ -114,7 +114,7 @@ function AppShell() {
             </main>
 
             <PlayerSheet
-                open={playerOpen}
+                open={!!playerOpen && !!playback}
                 onClose={closePlayer}
                 track={playback?.track ?? null}
                 playback={playback!}

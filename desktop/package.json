@@ -16,7 +16,7 @@
     "test:desktop": "playwright test tests/desktop.spec.cjs",
     "test:online": "node scripts/check-online.cjs",
     "prepare:engine": "node scripts/prepare-engine.mjs",
-    "build:ui": "vite build",
+    "build:ui": "vite build && node -e \"const fs=require('fs');const p='renderer/dist/index.html';let h=fs.readFileSync(p,'utf8');h=h.replace(/ crossorigin/g,'');fs.writeFileSync(p,h);console.log('stripped crossorigin');\"",
     "dev": "vite build && electron .",
     "dist": "electron-builder --publish never"
   },

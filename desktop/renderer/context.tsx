@@ -11,7 +11,7 @@ interface AppCtx {
     page: Page;
     filter: Filter;
     selectedPlaylistId: string | null;
-    playback: PlaybackController;
+    playback: PlaybackController | null;
     playerOpen: boolean;
     queue: Track[];
     queueIndex: number;
@@ -47,27 +47,29 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const [queueIndex, setQueueIndex] = useState(-1);
 
     const audioRef = useRef<HTMLAudioElement>(null);
-    const playbackRef = useRef<PlaybackController | null>(null);
 
     // Load initial library on mount (covers files passed as CLI args in main.cjs)
     useEffect(() => {
         window.mochi.library().then(setData).catch(() => {});
     }, []);
 
+    const [playbackState, setPlaybackState] = useState<PlaybackController | null>(null);
+
     // Initialize playback controller once audio element is mounted
     useEffect(() => {
-        if (!audioRef.current || playbackRef.current) return;
+        if (!audioRef.current || playbackState) return;
         const p = new PlaybackController(audioRef.current, window.mochi, data.settings);
-        playbackRef.current = p;
         p.addEventListener('played', async () => {
             try { const d = await window.mochi.library(); setData(d); } catch {}
         });
-    }, []);
+        setPlaybackState(p);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [playbackState]);
 
     // Sync settings changes to playback
     useEffect(() => {
-        playbackRef.current?.updateSettings(data.settings);
-    }, [data.settings]);
+        playbackState?.updateSettings(data.settings);
+    }, [data.settings, playbackState]);
 
     const refresh = useCallback(async () => {
         try { const d = await window.mochi.library(); setData(d); } catch {}
@@ -85,8 +87,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setQueue(tracks);
         setQueueIndex(index);
         setPlayerOpen(true);
-        playbackRef.current?.play(tracks, index).catch(() => {});
-    }, []);
+        // playbackState may be null on first render; fall back to audio ref
+        const p = playbackState ?? (audioRef.current ? new PlaybackController(audioRef.current, window.mochi, data.settings) : null);
+        p?.play(tracks, index).catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [playbackState, data.settings]);
 
     const likeTrack = useCallback(async (id: string) => {
         try { const next = await window.mochi.like(id); setData(next); } catch {}
@@ -138,7 +143,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return (
         <Ctx.Provider value={{
             data, page, filter, selectedPlaylistId,
-            playback: playbackRef.current!,
+            playback: playbackState,
             playerOpen, queue, queueIndex,
             navigate, setFilter, setSelectedPlaylist: setSelectedPlaylistId,
             openPlayer: () => setPlayerOpen(true),

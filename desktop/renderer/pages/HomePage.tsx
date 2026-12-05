@@ -4,6 +4,8 @@ import { SongCard } from '../components/SongCard';
 export function HomePage() {
     const { data, playback, navigate, importFiles, playTracks } = useAppContext();
 
+    if (!playback) return null;
+
     const historyTracks = data.history
         .map(id => data.tracks.find(t => t.id === id))
         .filter((t): t is NonNullable<typeof t> => !!t);
@@ -16,8 +18,12 @@ export function HomePage() {
             <div className="page page--center">
                 <div className="empty-state">
                     <div className="empty-state__icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ width: 36, height: 36 }}>
-                            <path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+                             strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+                             style={{ width: 36, height: 36 }}>
+                            <path d="M9 18V5l12-2v13M9 8l12-2" />
+                            <ellipse cx="6" cy="18" rx="3" ry="2" />
+                            <ellipse cx="18" cy="16" rx="3" ry="2" />
                         </svg>
                     </div>
                     <h2>Musikmu, ruangmu</h2>

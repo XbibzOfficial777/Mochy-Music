@@ -118,7 +118,18 @@ jobs:
           echo "PULSE_SERVER=unix:/run/user/$(id -u)/pulse/native" >> "$GITHUB_ENV"
       - name: Build React renderer
         working-directory: desktop
-        run: npx vite build
+        run: |
+          npx vite build
+          # Remove crossorigin attributes from file://-loaded assets; Electron's
+          # Chromium treats crossorigin on file:// URLs as cross-origin fetch failures.
+          node -e "
+          const fs = require('fs');
+          const p = 'renderer/dist/index.html';
+          let html = fs.readFileSync(p, 'utf8');
+          html = html.replace(/ crossorigin/g, '');
+          fs.writeFileSync(p, html);
+          console.log('Removed crossorigin attributes from built index.html');
+          "
       - name: Verify real local playback, persistence and UI (Linux)
         working-directory: desktop
         run: xvfb-run -a -s "-screen 0 1920x1080x24" npm run test:desktop
