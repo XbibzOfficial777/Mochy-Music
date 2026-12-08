@@ -299,7 +299,7 @@
     <string name="backup_create_failed">Tidak dapat membuat cadangan</string>
     <string name="restore_failed">Gagal memulihkan cadangan</string>
     <string name="discord_integration">Integrasi Discord</string>
-    <string name="discord_information">mochy menggunakan pustaka KizzyRPC untuk mengatur status akun Discord Anda. Hal ini melibatkan penggunaan sambungan Discord Gateway, yang dapat dianggap sebagai pelanggaran TOS Discord. Namun, tidak ada kasus yang diketahui tentang akun pengguna yang ditangguhkan karena alasan ini. Gunakan dengan risiko Anda sendiri.\n\nmochy hanya akan mengekstrak token Anda, dan yang lainnya disimpan secara lokal.</string>
+    <string name="discord_information">TimeSic menggunakan pustaka KizzyRPC untuk mengatur status akun Discord Anda. Hal ini melibatkan penggunaan sambungan Discord Gateway, yang dapat dianggap sebagai pelanggaran TOS Discord. Namun, tidak ada kasus yang diketahui tentang akun pengguna yang ditangguhkan karena alasan ini. Gunakan dengan risiko Anda sendiri.\n\nTimeSic hanya akan mengekstrak token Anda, dan yang lainnya disimpan secara lokal.</string>
     <string name="dismiss">Singkirkan</string>
     <string name="options">Pilihan</string>
     <string name="preview">Pratinjau</string>
@@ -329,8 +329,8 @@
 <string name="settings_ram_status">Memori perangkat</string>
     <string name="settings_ram_status_line">Terpakai %1$s dari %2$s · aplikasi ini %3$s</string>
     <string name="settings_ram_optimize">Optimasi penggunaan RAM</string>
-    <string name="settings_ram_optimize_desc">Perkecil cache sampul di memori, buffer pemutar, dan centang widget. Tidak menutup aplikasi lain.</string>
-    <string name="settings_ram_optimize_detail">Angka dari ActivityManager dan cache memori Coil. Lagu tetap jalan; yang dilepas hanya gambar ter-decode yang tidak dipakai dan audio yang di-buffer berlebih.</string>
+    <string name="settings_ram_optimize_desc">Kurangi cache sampul di memori, pendekkan buffer untuk sesi pemutaran baru, dan perlambat pembaruan widget. Tidak memengaruhi aplikasi lain.</string>
+    <string name="settings_ram_optimize_detail">Memakai statistik memori sistem dan cache gambar Coil. Cache gambar dan pembaruan widget berubah segera; sesi pemutaran baru memakai buffer audio lebih pendek. Pemutaran yang sedang berlangsung tidak dihentikan.</string>
     <string name="settings_ram_free">Kosongkan RAM aplikasi</string>
     <string name="settings_ram_free_desc">Hapus sampul ter-decode yang masih dipegang di memori</string>
     <string name="settings_ram_free_done">Dilepas %1$s cache gambar</string>

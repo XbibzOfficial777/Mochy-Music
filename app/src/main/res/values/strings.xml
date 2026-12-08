@@ -402,7 +402,7 @@
     <string name="restore_failed">Failed to restore backup</string>
 
     <string name="discord_integration">Discord Integration</string>
-    <string name="discord_information">mochy uses the KizzyRPC library to set your Discord account\'s status. This involves using the Discord Gateway connection, which may be considered a violation of Discord\'s TOS. However, there are no known cases of user accounts being suspended for this reason. Use at your own risk.\n\mochy will only extract your token, and everything else is stored locally.</string>
+    <string name="discord_information">TimeSic uses the KizzyRPC library to set your Discord account\'s status. This involves using the Discord Gateway connection, which may be considered a violation of Discord\'s TOS. However, there are no known cases of user accounts being suspended for this reason. Use at your own risk.\n\TimeSic will only extract your token, and everything else is stored locally.</string>
     <string name="dismiss">Dismiss</string>
     <string name="options">Options</string>
     <string name="preview">Preview</string>
@@ -454,8 +454,8 @@
 <string name="settings_ram_status">Device memory</string>
     <string name="settings_ram_status_line">In use %1$s of %2$s · this app %3$s</string>
     <string name="settings_ram_optimize">Optimize RAM usage</string>
-    <string name="settings_ram_optimize_desc">Shrink the in-memory cover cache, the player ahead-buffer, and widget ticks. Does not kill other apps.</string>
-    <string name="settings_ram_optimize_detail">Uses ActivityManager memory figures and Coil\'s memory cache. Playback keeps going; only unused decoded art and extra buffered audio are dropped.</string>
+    <string name="settings_ram_optimize_desc">Trim the in-memory cover cache, shorten buffers for new playback sessions, and slow widget updates. Does not affect other apps.</string>
+    <string name="settings_ram_optimize_detail">Uses system memory figures and Coil\'s image cache. Cache trimming and widget updates change immediately; newly created playback sessions use a shorter audio buffer. Current playback is not stopped.</string>
     <string name="settings_ram_free">Free app RAM</string>
     <string name="settings_ram_free_desc">Clear decoded covers this app is holding in memory</string>
     <string name="settings_ram_free_done">Released %1$s of image cache</string>

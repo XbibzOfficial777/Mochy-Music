@@ -1,21 +1,13 @@
-name: Xbibz signed GMS releases
+name: TimeSic signed GMS releases
 
 on:
   push:
-    branches:
-      - mochy-xbibz
-      - xbibz-issue-features
-      # Test a release commit before advancing the stable branch or creating its tag.
-      - xbibz-dual-abi-verify
-      - xbibz-animation-verify
-      - xbibz-upstream-sync-verify
-      # Builds and verifies this manual 8.4.3 integration without publishing; a tag push publishes it.
-      - sync/upstream-8.4.3-bibz
-      # Builds and verifies all three APKs without publishing; the tag push is what publishes.
-      - optimize/bibz-uiux-fixes
     tags:
-      # Official Android tags only, for example v8.4.3-xbibz.25. Desktop pre-release tags must not match.
-      - 'v*-xbibz.[0-9]*'
+      # Android SemVer tags only. Desktop releases use the separate `desktop-v…` namespace.
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-pre'
+      - 'v[0-9]+.[0-9]+.[0-9]+-pre.[0-9]+'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -23,7 +15,7 @@ permissions:
 jobs:
   build:
     name: Build and verify signed ${{ matrix.abi }} APK
-    if: github.repository == 'XbibzOfficial777/Mochy-Music'
+    if: github.repository == 'XbibzOfficial777/TimeSic'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -81,7 +73,7 @@ jobs:
             -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" | sed -n 's/^[[:space:]]*SHA256: //p' | head -1 | tr -d ':' | tr '[:upper:]' '[:lower:]')"
           trusted="$(tr -d '[:space:]' < .github/release-certificate.sha256)"
           test -n "$actual" && test "$actual" = "$trusted"
-          echo 'Release key matches the previously distributed Bibz certificate.'
+          echo 'Release key matches the trusted TimeSic release certificate.'
       - name: Build optimized non-debuggable GMS release
         env:
           GRADLE_TASK: ${{ matrix.task }}
@@ -109,7 +101,7 @@ jobs:
           python3 .github/scripts/verify_release_native.py "$apk" "$ABI"
           build_tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
           "$build_tools/aapt" dump badging "$apk" > /tmp/apk-badging.txt
-          grep -q "package: name='mochi.bibz.app'" /tmp/apk-badging.txt
+          grep -q "package: name='id.xbibz.timesic'" /tmp/apk-badging.txt
           grep -Fx "sdkVersion:'24'" /tmp/apk-badging.txt
           grep -Fx "targetSdkVersion:'37'" /tmp/apk-badging.txt
           ABI="$ABI" python3 - <<'PYABI'
@@ -144,13 +136,13 @@ jobs:
           test -n "$actual" && test "$actual" = "$trusted"
           version="$(sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p" /tmp/apk-badging.txt | head -1)"
           code="$(sed -n "s/^package:.*versionCode='\([^']*\)'.*/\1/p" /tmp/apk-badging.txt | head -1)"
-          [[ "$version" =~ ^[0-9A-Za-z][0-9A-Za-z._+-]*$ ]]
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-pre(\.[0-9]+)?)?$ ]]
           [[ "$code" =~ ^[0-9]+$ ]]
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             test "v$version" = "$GITHUB_REF_NAME"
           fi
           mkdir -p release-assets
-          filename="Mochy-Music-v${version}-${ABI}-gms.apk"
+          filename="TimeSic-v${version}-${ABI}-gms.apk"
           cp "$apk" "release-assets/$filename"
           cp "$apk.idsig" "release-assets/$filename.idsig"
           cp app/src/main/assets/changelog.json release-assets/changelog.json
@@ -161,7 +153,7 @@ jobs:
           abi = os.environ['ABI']
           data = {
               'abi': abi,
-              'applicationId': 'mochi.bibz.app',
+              'applicationId': 'id.xbibz.timesic',
               'versionName': os.environ['VERSION'],
               'versionCode': int(os.environ['CODE']),
               'minSdk': 24,
@@ -175,7 +167,7 @@ jobs:
       - name: Keep verified APK as a workflow artifact
         uses: actions/upload-artifact@v6
         with:
-          name: mochy-release-${{ matrix.abi }}
+          name: timesic-release-${{ matrix.abi }}
           path: release-assets/
           if-no-files-found: error
           retention-days: 14
@@ -186,13 +178,13 @@ jobs:
   publish:
     name: Verify all three APKs and publish release
     needs: build
-    if: github.repository == 'XbibzOfficial777/Mochy-Music' && startsWith(github.ref, 'refs/tags/v')
+    if: github.repository == 'XbibzOfficial777/TimeSic' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v7
         with:
-          pattern: mochy-release-*
+          pattern: timesic-release-*
           path: release-assets
           merge-multiple: true
       - name: Verify all APKs and checksums
@@ -226,5 +218,5 @@ jobs:
           fi
           gh release create "$GITHUB_REF_NAME" release-assets/*.apk release-assets/*.idsig \
             release-assets/changelog.json release-assets/SHA256SUMS.txt \
-            --verify-tag --title "Mochy Music $GITHUB_REF_NAME · GMS" --notes-file /tmp/release-notes.md \
+            --verify-tag --title "TimeSic $GITHUB_REF_NAME · GMS" --notes-file /tmp/release-notes.md \
             "${extra[@]}"

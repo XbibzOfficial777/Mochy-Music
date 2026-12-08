@@ -1,11 +1,9 @@
-name: Xbibz verified release build
+name: TimeSic verified release build
 
 on:
   push:
     branches:
-      - fix/search-motion-release
-      - sync/upstream-8.4.3-bibz
-      - optimize/bibz-uiux-fixes
+      - feat/timesic-splash-motion-arm64
   workflow_dispatch:
 
 permissions:
@@ -119,6 +117,7 @@ jobs:
             "$apk" "$apk.idsig" "$(cat .github/release-certificate.sha256)" | tee -a signatures.txt
           python3 .github/scripts/verify_release_native.py "$apk" universal
           "$tools/aapt" dump badging "$apk" > apk-badging.txt
+          grep -q "package: name='id.xbibz.timesic'" apk-badging.txt
           if grep -q application-debuggable apk-badging.txt; then
             echo 'Refusing a debuggable release APK' >&2
             exit 1
@@ -129,7 +128,7 @@ jobs:
           grep -q "versionName='$version'" apk-badging.txt
           grep -q "versionCode='$code'" apk-badging.txt
           mkdir -p release-assets
-          filename="Mochy-Music-v${version}-universal-gms.apk"
+          filename="TimeSic-v${version}-universal-gms.apk"
           cp "$apk" "release-assets/$filename"
           cp "$apk.idsig" "release-assets/$filename.idsig"
           cp app/src/main/assets/changelog.json release-assets/changelog.json
@@ -143,7 +142,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: Mochy-Xbibz-universal-GMS-${{ github.run_number }}
+          name: TimeSic-universal-GMS-${{ github.run_number }}
           path: |
             release-assets/
             release-build.log

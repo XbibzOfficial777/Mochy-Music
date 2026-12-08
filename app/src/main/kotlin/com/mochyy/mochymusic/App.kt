@@ -379,17 +379,10 @@ class App : Application(), SingletonImageLoader.Factory {
         }
     }
 
-    // covers are the most the app holds: half go when the phone runs short, most when the screen goes to the background, all once the system starts reclaiming background apps
-    @Suppress("DEPRECATION")
+    // DeviceHealth owns the single cache trim policy; trimming twice here can trigger cover re-decodes and visible jank.
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
         com.mochyy.mochymusic.utils.DeviceHealth.onTrimMemory(level)
-        val cache = SingletonImageLoader.get(this).memoryCache ?: return
-        when {
-            level >= android.content.ComponentCallbacks2.TRIM_MEMORY_BACKGROUND -> cache.clear()
-            level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN -> cache.trimToSize(cache.size / 4)
-            level >= android.content.ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW -> cache.trimToSize(cache.size / 2)
-        }
     }
 
     override fun newImageLoader(context: PlatformContext): ImageLoader {

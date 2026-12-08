@@ -20,7 +20,7 @@ const IDENTITY = {
   saweria: 'https://saweria.co/xbibzofficial',
   telegram: 'https://t.me/xbibzofficial',
   youtube: 'https://www.youtube.com/@XbibzOfficial',
-  github: 'https://github.com/XbibzOfficial777/Mochy-Music',
+  github: 'https://github.com/XbibzOfficial777/TimeSic',
 }
 
 let win
@@ -35,7 +35,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 640,
     backgroundColor: '#0c1018',
-    title: 'Mochy Xbibz',
+    title: 'TimeSic Desktop',
     autoHideMenuBar: true,
     icon: path.join(__dirname, 'resources', 'icon.png'),
     webPreferences: {
@@ -166,7 +166,7 @@ function startProxy() {
         const parsed = new URL(target)
         const lib = parsed.protocol === 'http:' ? http : https
         const headers = {
-          'User-Agent': 'Mozilla/5.0 MochyXbibzDesktop/0.1',
+          'User-Agent': 'Mozilla/5.0 TimeSicDesktop/0.1',
         }
         if (req.headers.range) headers.Range = req.headers.range
         const up = lib.request(
@@ -291,7 +291,7 @@ ipcMain.handle('music:lyrics', async (_e, payload) => {
   const url = `https://lrclib.net/api/search?track_name=${track}&artist_name=${artist}`
   const json = await new Promise((resolve, reject) => {
     https
-      .get(url, { headers: { 'User-Agent': 'MochyXbibzDesktop/0.1' } }, (res) => {
+      .get(url, { headers: { 'User-Agent': 'TimeSicDesktop/0.1' } }, (res) => {
         const chunks = []
         res.on('data', (c) => chunks.push(c))
         res.on('end', () => {

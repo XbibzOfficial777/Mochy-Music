@@ -1,23 +1,37 @@
 package com.mochyy.mochymusic.core.updater
 
-/** Every build of this branch must avoid offering an upstream-signed APK. */
+internal const val TimeSicApplicationId = "id.xbibz.timesic"
+
+/** Old builds used a version suffix to identify the fork; keep recognizing those tags for history. */
 internal fun isXbibzVersion(version: String): Boolean = version.contains("-xbibz.", ignoreCase = true)
 
-private val StableForkTag = Regex("""^v\d+\.\d+\.\d+-xbibz\.\d+$""", RegexOption.IGNORE_CASE)
-private val PreForkTag = Regex("""^v\d+\.\d+\.\d+-xbibz\.\d+-pre(?:\.\d+)?$""", RegexOption.IGNORE_CASE)
-
 /**
- * Stable channel: `v8.3.3-xbibz.14` only, never a GitHub pre-release.
- * Pre-release channel: those tags plus `v8.3.3-xbibz.15-pre` / `.pre.1`, including GitHub's prerelease flag.
- * Desktop tags (`…-xbibz.desktop-pre.1`) stay out — they have no APK.
+ * The new package id is the durable channel marker. The suffix check is retained only for old
+ * builds still in the repository; TimeSic 1.0.0 intentionally uses plain SemVer.
  */
+internal fun isTimeSicBuild(applicationId: String, version: String): Boolean =
+    applicationId == TimeSicApplicationId ||
+        applicationId.startsWith("$TimeSicApplicationId.") ||
+        isXbibzVersion(version)
+
+private val StableTimeSicTag = Regex("""^v\d+\.\d+\.\d+$""", RegexOption.IGNORE_CASE)
+private val PreReleaseTimeSicTag = Regex(
+    """^v\d+\.\d+\.\d+-pre(?:\.\d+)?$""",
+    RegexOption.IGNORE_CASE,
+)
+private val StableTimeSicVersion = Regex("""^\d+\.\d+\.\d+$""")
+private val PreReleaseTimeSicVersion = Regex("""^\d+\.\d+\.\d+-pre(?:\.\d+)?$""", RegexOption.IGNORE_CASE)
+
+/** Stable channel: `v1.0.0` only, never a GitHub pre-release. Pre-releases are opt-in. */
 internal fun isEligibleXbibzUpdateTag(
     tag: String,
     prerelease: Boolean,
     includePreRelease: Boolean,
 ): Boolean {
-    if (includePreRelease) return StableForkTag.matches(tag) || PreForkTag.matches(tag)
-    return !prerelease && StableForkTag.matches(tag)
+    val stable = StableTimeSicTag.matches(tag)
+    val preRelease = PreReleaseTimeSicTag.matches(tag)
+    if (includePreRelease) return stable || preRelease
+    return !prerelease && stable
 }
 
 /** Only the three published GMS flavors may offer our signed fork assets. */
@@ -26,9 +40,9 @@ internal fun isXbibzRelease(
     architecture: String,
     castAvailable: Boolean,
     version: String,
-): Boolean = applicationId == "mochi.bibz.app" &&
+): Boolean = applicationId == TimeSicApplicationId &&
     architecture in setOf("arm64", "armeabi", "universal") && castAvailable &&
-    isXbibzVersion(version)
+    (StableTimeSicVersion.matches(version) || PreReleaseTimeSicVersion.matches(version))
 
 /**
  * ABI of the phone, not of the APK currently installed. A 64-bit phone that happened to
@@ -54,10 +68,9 @@ internal fun isOfferedXbibzAsset(deviceArchitecture: String, fileName: String): 
     isCompatibleXbibzAsset(deviceArchitecture, fileName) ||
         isCompatibleXbibzAsset("universal", fileName)
 
-/** Match the known fork GMS asset naming convention without cross-ABI fallbacks. */
+/** Match the TimeSic GMS asset naming convention without cross-ABI fallbacks. */
 internal fun isCompatibleXbibzAsset(architecture: String, fileName: String): Boolean {
     val pattern = when (architecture) {
-        // Accept older -arm64-gms.apk releases as well as the explicit -arm64-v8a form.
         "arm64" -> Regex("""(?:^|[-_])arm64(?:-v8a)?[-_]gms\.apk$""", RegexOption.IGNORE_CASE)
         "armeabi" -> Regex("""(?:^|[-_])(?:armeabi(?:-v7a)?|armv7a?)[-_]gms\.apk$""", RegexOption.IGNORE_CASE)
         "universal" -> Regex("""(?:^|[-_])universal[-_]gms\.apk$""", RegexOption.IGNORE_CASE)

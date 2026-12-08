@@ -6,8 +6,11 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
 gradle = (root / 'app/build.gradle.kts').read_text()
+application_id = re.search(r'applicationId = "([^"]+)"', gradle).group(1)
 version = re.search(r'versionName = "([^"]+)"', gradle).group(1)
 code = int(re.search(r'versionCode = (\d+)', gradle).group(1))
+assert application_id == 'id.xbibz.timesic', f'Unexpected application ID: {application_id}'
+assert re.fullmatch(r'\d+\.\d+\.\d+(?:-pre(?:\.\d+)?)?', version), f'Invalid TimeSic SemVer: {version}'
 data = json.loads((root / 'app/src/main/assets/changelog.json').read_text())
 assert (data['versionName'], data['versionCode']) == (version, code), 'Changelog version mismatch'
 assert data['description'].strip(), 'Missing release description'

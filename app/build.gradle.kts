@@ -25,13 +25,12 @@ extensions.configure<ApplicationExtension> {
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
-        applicationId = "mochi.bibz.app"
+        applicationId = "id.xbibz.timesic"
         minSdk = 24
         targetSdk = 37
-        // New package: installs beside older Bibz (com.mochyy.mochymusic), does not replace .16/.18.
-        // .24 is already released at versionCode 98; official 8.4.3 integration is .25.
-        versionCode = 99
-        versionName = "8.4.3-xbibz.25"
+        // TimeSic 1.0.0 starts a fresh package identity; it cannot update or inherit data from older Bibz installs.
+        versionCode = 100
+        versionName = "1.0.0"
         buildConfigField("String", "UPSTREAM_VERSION", "\"8.4.3\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

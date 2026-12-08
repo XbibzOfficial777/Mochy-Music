@@ -1,17 +1,15 @@
-A Material 3 YouTube Music client for Android
+TimeSic is a free, open-source music player for Android, built for a listening experience you can make your own. It is an independent fork of Mochy Music by realidkroo: https://github.com/realidkroo/Mochy-Music
 
-<br><b>Features:</b>
+<b>Listen your way</b>
 
-- Play songs from YT/YT Music without ads
-- Background playback
-- Search songs, videos, albums, and playlists from YouTube Music
-- Library management
-- Cache and download songs for offline playback
-- Synchronized lyrics
-- Skip silence
-- Audio normalization
-- Dynamic theme
-- Localization
-- Android Auto support
-- Personalized quick picks
-- Material 3
+- Search and play music, videos, albums and playlists
+- Keep music playing in the background
+- Save supported tracks for offline listening
+- Sync lyrics and follow along word by word
+- Shape your sound with an equalizer, audio effects, crossfade and hi-fi options
+- Import playlists and libraries from supported services
+- Personalise the player, colours, layout and launcher icon
+- Use Android Auto, widgets, Discord Rich Presence and more
+- Add community modules for new sources, lyrics and visual styles
+
+TimeSic is open source under the GNU GPL v3. It is an independent project and is not affiliated with or endorsed by YouTube, Google, Spotify, Apple, Discord or any other service. Availability and playback depend on third-party services and may change.

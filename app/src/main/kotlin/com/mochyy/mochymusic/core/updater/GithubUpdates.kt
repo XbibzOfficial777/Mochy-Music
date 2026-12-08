@@ -16,9 +16,11 @@ import java.net.URL
 
 const val GithubOwner = "realidkroo"
 const val GithubRepo = "Mochy-Music"
+const val TimeSicRepo = "XbibzOfficial777/TimeSic"
 
 const val GithubProfileUrl = "https://github.com/$GithubOwner"
 const val GithubRepoUrl = "https://github.com/$GithubOwner/$GithubRepo"
+const val TimeSicRepoUrl = "https://github.com/$TimeSicRepo"
 const val InstagramUrl = "https://www.instagram.com/furfurrfoxx/"
 // Threads names follow the Instagram one
 const val ThreadsUrl = "https://www.threads.net/@furfurrfoxx"
@@ -27,10 +29,10 @@ const val DiscordUrl = "https://discord.gg/NTmqVphbRY"
 
 // The Xbibz APK has its own signing key. It must never offer an upstream APK as an update;
 // keep the upstream owner above for attribution, and use a separate fork release channel here.
-private const val ForkReleaseRepo = "XbibzOfficial777/Mochy-Music"
+private const val ForkReleaseRepo = TimeSicRepo
 // what the about sheet's "forked version" card opens
-const val ForkRepoUrl = "https://github.com/$ForkReleaseRepo"
-internal val isXbibzBuild: Boolean get() = isXbibzVersion(BuildConfig.VERSION_NAME)
+const val ForkRepoUrl = TimeSicRepoUrl
+internal val isXbibzBuild: Boolean get() = isTimeSicBuild(BuildConfig.APPLICATION_ID, BuildConfig.VERSION_NAME)
 internal val isXbibzReleaseBuild: Boolean
     get() = isXbibzRelease(
         applicationId = BuildConfig.APPLICATION_ID,
@@ -71,7 +73,7 @@ data class GithubRelease(
     val apkName: String?,
     val apkSizeBytes: Long,
     val publishedAt: String,
-    // marked as a prerelease on github, which is what makes it a nightly
+    // GitHub pre-releases and numeric SemVer previews both belong to the opt-in Nightly channel.
     val isNightly: Boolean = false,
 )
 
@@ -89,26 +91,42 @@ data class FullVersion(
     val patch: Int = 0,
     val buildNumber: Int = 0,
     val nightly: Int = 0,
+    /** Numeric SemVer pre-release suffix; null is stable and -1 represents an unsuffixed `-pre`. */
+    val preRelease: Int? = null,
 ) : Comparable<FullVersion> {
     override fun compareTo(other: FullVersion): Int {
         if (major != other.major) return major.compareTo(other.major)
         if (minor != other.minor) return minor.compareTo(other.minor)
         if (patch != other.patch) return patch.compareTo(other.patch)
+        if (preRelease != null || other.preRelease != null) {
+            when {
+                preRelease == null -> return 1 // stable is newer than any pre-release of this version
+                other.preRelease == null -> return -1
+                preRelease != other.preRelease -> return preRelease.compareTo(other.preRelease)
+            }
+        }
         if (nightly != other.nightly) return nightly.compareTo(other.nightly)
         return buildNumber.compareTo(other.buildNumber)
     }
 
-    // what people read: 8.3.2, 8.3.2.4 for a nightly
-    val name: String get() = if (nightly > 0) "$major.$minor.$patch.$nightly" else "$major.$minor.$patch"
+    // what people read: 8.3.2, 8.3.2.4 for a numeric nightly, or 1.0.1-pre.2 for a SemVer preview
+    val name: String get() = when {
+        preRelease != null && preRelease < 0 -> "$major.$minor.$patch-pre"
+        preRelease != null -> "$major.$minor.$patch-pre.$preRelease"
+        nightly > 0 -> "$major.$minor.$patch.$nightly"
+        else -> "$major.$minor.$patch"
+    }
 }
 
 private val VersionRegex = Regex("""(\d+)\.(\d+)(?:\.(\d+))?(?:\.(\d+))?""")
 private val BuildNumberRegex = Regex("""(?:build#|\(#|#|\()(\d+)\)?""", RegexOption.IGNORE_CASE)
+private val PreReleaseNumberRegex = Regex("""-pre(?:\.(\d+))?""", RegexOption.IGNORE_CASE)
 
 fun parseFullVersion(text: String): FullVersion {
     val version = VersionRegex.find(text)?.groupValues
     val buildMatch = BuildNumberRegex.find(text)
     val forkBuildMatch = Regex("""-xbibz\.(\d+)""", RegexOption.IGNORE_CASE).find(text)
+    val preReleaseMatch = PreReleaseNumberRegex.find(text)
     val buildNumber = buildMatch?.groupValues?.get(1)?.toIntOrNull()
         ?: forkBuildMatch?.groupValues?.get(1)?.toIntOrNull() ?: 0
     return FullVersion(
@@ -117,13 +135,17 @@ fun parseFullVersion(text: String): FullVersion {
         patch = version?.getOrNull(3)?.toIntOrNull() ?: 0,
         buildNumber = buildNumber,
         nightly = version?.getOrNull(4)?.toIntOrNull() ?: 0,
+        preRelease = if (preReleaseMatch == null) null
+            else preReleaseMatch.groupValues.getOrNull(1)?.toIntOrNull() ?: -1,
     )
 }
 
 private const val CacheTtlMillis = 15L * 60L * 1000L
 
-// older releases in this repo are the app under its old id, so "downgrade" to one would add a second app instead
-private val FirstReleaseWithThisId = FullVersion(major = 8, minor = 2, patch = 3)
+// Upstream 8.2.3 is the first compatible release for the original package; TimeSic starts at 1.0.0.
+private val FirstReleaseWithThisId: FullVersion
+    get() = if (isXbibzBuild) FullVersion(major = 1, minor = 0, patch = 0)
+    else FullVersion(major = 8, minor = 2, patch = 3)
 
 /** A release with the version it was parsed to, so it can be compared without parsing again. */
 private class ParsedRelease(val version: FullVersion, val release: GithubRelease)
@@ -190,7 +212,7 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
             connectTimeout = 12_000
             readTimeout = 12_000
             setRequestProperty("Accept", "application/vnd.github+json")
-            setRequestProperty("User-Agent", "mochy-android")
+            setRequestProperty("User-Agent", "timesic-android")
         }
         val json = connection.inputStream.bufferedReader().use { it.readText() }
         val releases = JSONArray(json)
@@ -203,7 +225,7 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
                 if (release.optBoolean("draft", false)) continue
 
                 val tag = release.optString("tag_name").orEmpty()
-                // Stable: v8.3.3-xbibz.N only. Pre-release channel is opt-in and still APK-only.
+                // Stable: plain SemVer tags only. Pre-release tags are opt-in and still APK-only.
                 if (isXbibzBuild &&
                     !isEligibleXbibzUpdateTag(
                         tag = tag,
@@ -278,12 +300,14 @@ private suspend fun fetchReleases(): Result<List<ParsedRelease>> = withContext(D
                             tag = tag,
                             version = displayVersion,
                             body = release.optString("body").orEmpty(),
-                            htmlUrl = release.optString("html_url").orEmpty().ifBlank { "$GithubRepoUrl/releases" },
+                            htmlUrl = release.optString("html_url").orEmpty().ifBlank {
+                                "${if (isXbibzBuild) ForkRepoUrl else GithubRepoUrl}/releases"
+                            },
                             apkUrl = apkUrl,
                             apkName = apkName,
                             apkSizeBytes = apkSize,
                             publishedAt = release.optString("published_at").orEmpty(),
-                            isNightly = release.optBoolean("prerelease", false),
+                            isNightly = release.optBoolean("prerelease", false) || fullVer.preRelease != null,
                         ),
                     ),
                 )
@@ -317,7 +341,7 @@ suspend fun downloadApk(
             connectTimeout = 15_000
             readTimeout = 30_000
             instanceFollowRedirects = true
-            setRequestProperty("User-Agent", "mochy-android")
+            setRequestProperty("User-Agent", "timesic-android")
         }
         val total = release.apkSizeBytes.takeIf { it > 0 }
             ?: connection.contentLengthLong.takeIf { it > 0 }

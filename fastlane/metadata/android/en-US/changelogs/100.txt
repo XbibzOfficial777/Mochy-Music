@@ -1,0 +1,9 @@
+TimeSic 1.0.0
+
+• New TimeSic application identity and SemVer update channel
+• Updated launcher, in-app and notification branding
+• Added device-aware RAM optimization controls and memory status
+• 4 GB-class devices use the lighter RAM policy by default
+• Existing Mochy-compatible module identifiers and import/export formats remain supported
+
+Important: this is a separate Android package from older Bibz/Mochy builds. App-private data and sign-in sessions do not transfer automatically; export and import supported data before switching.

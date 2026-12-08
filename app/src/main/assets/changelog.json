@@ -1,8 +1,18 @@
 {
-  "versionName": "8.4.3-xbibz.25",
-  "versionCode": 99,
-  "description": "Mochy Xbibz **8.4.3-xbibz.25**: integrasi manual Mochy Music 8.4.3, dengan identitas fork dan Liquid Glass tetap.",
+  "versionName": "1.0.0",
+  "versionCode": 100,
+  "description": "TimeSic **1.0.0**: identitas package baru, ikon TimeSic, kanal updater SemVer, dan kontrol RAM yang ramah perangkat 4 GB.",
   "changelog": [
+    {
+      "title": "TimeSic 1.0.0",
+      "items": [
+        "Identitas aplikasi baru: **id.xbibz.timesic**. TimeSic terpasang terpisah; data privat dan sesi login dari aplikasi lama tidak berpindah otomatis. Ekspor lalu impor untuk membawa data yang didukung.",
+        "Mark TimeSic diperbarui pada launcher, ikon monokrom/bertema, mark dalam aplikasi, dan notifikasi. Keluarga ikon, alias, serta pilihan yang tersimpan tetap kompatibel.",
+        "Pengaturan Perilaku aplikasi kini memiliki optimasi RAM yang otomatis aktif pada perangkat RAM rendah / hingga 4,5 GiB, ringkasan pemakaian, dan tombol **Kosongkan RAM aplikasi**. Tidak mematikan aplikasi lain atau menghapus unduhan.",
+        "Updater memakai ID aplikasi untuk kanal fork dan tag SemVer (`v1.0.0`); tag pra-rilis seperti `v1.0.1-pre.1` tetap opt-in.",
+        "Namespace internal dan protokol modul kompatibel dengan Mochy serta format impor/ekspor lama tetap dipertahankan. Kode versi **100**."
+      ]
+    },
     {
       "title": "8.4.3-xbibz.25",
       "items": [

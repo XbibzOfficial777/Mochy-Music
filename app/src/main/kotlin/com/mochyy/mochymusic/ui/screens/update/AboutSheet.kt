@@ -57,6 +57,7 @@ import com.mochyy.mochymusic.core.updater.GithubOwner
 import com.mochyy.mochymusic.core.updater.GithubRepo
 import com.mochyy.mochymusic.core.updater.ForkRepoUrl
 import com.mochyy.mochymusic.core.updater.GithubRepoUrl
+import com.mochyy.mochymusic.core.updater.isTimeSicBuild
 import com.mochyy.mochymusic.ui.component.PopupSheetState
 import com.mochyy.mochymusic.ui.component.pressBounce
 import com.mochyy.mochymusic.ui.player.menu.MenuRowSurface
@@ -322,8 +323,9 @@ private fun ColumnScope.AboutSheetContent(
 ) {
     val context = LocalContext.current
     val installed = installedVersionName(BuildConfig.VERSION_NAME)
-    // "xbibz.18" or "xbibz.17-pre.2" on the Xbibz APK, blank on a plain build
+    // Older releases carried the fork revision in the version; TimeSic 1.0.0 uses plain SemVer.
     val fork = forkTag(BuildConfig.VERSION_NAME)
+    val isForkBuild = isTimeSicBuild(BuildConfig.APPLICATION_ID, BuildConfig.VERSION_NAME)
     val channel = if (isPreReleaseVersion(BuildConfig.VERSION_NAME)) "Pre-release" else "Release"
     val upstream = BuildConfig.UPSTREAM_VERSION.ifBlank { shortVersion(BuildConfig.VERSION_NAME) }
     val scrollState = rememberScrollState()
@@ -402,7 +404,7 @@ private fun ColumnScope.AboutSheetContent(
                     letterSpacing = (-0.4).sp,
                     color = Color.White.copy(alpha = 0.9f),
                 )
-                if (fork.isNotEmpty()) {
+                if (isForkBuild) {
                     Spacer(Modifier.height(8.dp))
                     // a pill, so it reads as a channel next to the version rather than more version text
                     Row(
@@ -420,7 +422,7 @@ private fun ColumnScope.AboutSheetContent(
                                 .background(Color(0xFF6FE3A8)),
                         )
                         Text(
-                            text = "$channel \u00b7 $fork",
+                            text = if (fork.isBlank()) "$channel \u00b7 TimeSic" else "$channel \u00b7 $fork",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
                             letterSpacing = (-0.2).sp,
@@ -456,12 +458,12 @@ private fun ColumnScope.AboutSheetContent(
                     onClick = { popup.showSupportSheet() },
                 )
                 AboutPillRow(
-                    text = "Mochy Music github \u2192",
-                    onClick = { context.openUrl(GithubRepoUrl) },
+                    text = "TimeSic on GitHub \u2192",
+                    onClick = { context.openUrl(ForkRepoUrl) },
                 )
             }
 
-            if (fork.isNotEmpty()) {
+            if (isForkBuild) {
                 Spacer(Modifier.height(18.dp))
                 SectionHeader("forked version")
                 Spacer(Modifier.height(8.dp))
@@ -481,10 +483,9 @@ private fun ColumnScope.AboutSheetContent(
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        text = "This install is $channel $installed, forked build $fork on top of realidkroo's Mochy Music " +
-                            "$upstream. Both the liquid glass look and every Mochy feature are " +
-                            "kept, and this build carries its own signing key and its own release " +
-                            "channel, so it updates from the fork and never from upstream.",
+                        text = "This install is the $channel TimeSic build $installed, based on realidkroo's Mochy Music " +
+                            "$upstream. It keeps the Mochy module and data formats compatible, and uses its own signing key " +
+                            "and release channel so it only updates from TimeSic releases.",
                         fontSize = 13.sp,
                         lineHeight = 17.sp,
                         fontWeight = FontWeight.Medium,

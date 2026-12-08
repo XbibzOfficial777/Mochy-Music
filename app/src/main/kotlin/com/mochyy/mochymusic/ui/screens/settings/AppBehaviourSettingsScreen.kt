@@ -3,13 +3,18 @@ package com.mochyy.mochymusic.ui.screens.settings
 import android.widget.Toast
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.DataSaverOn
+import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.SignalCellularAlt
+import androidx.compose.material.icons.rounded.Thermostat
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,6 +46,8 @@ import com.mochyy.mochymusic.constants.OfflineModeKey
 import com.mochyy.mochymusic.constants.PauseSearchHistoryKey
 import com.mochyy.mochymusic.constants.ProxyEnabledKey
 import com.mochyy.mochymusic.constants.ProxyUrlKey
+import com.mochyy.mochymusic.constants.RamOptimizeKey
+import com.mochyy.mochymusic.constants.ThermalOptimizeKey
 import com.mochyy.mochymusic.constants.SYSTEM_DEFAULT
 import com.mochyy.mochymusic.constants.YtReportPlaysKey
 import com.mochyy.mochymusic.core.updater.saveUpdateNotificationsSetting
@@ -55,9 +62,12 @@ import com.mochyy.mochymusic.ui.component.SubSettingsScaffold
 import com.mochyy.mochymusic.ui.component.SubSettingsSearchBar
 import com.mochyy.mochymusic.ui.player.LarpLevel
 import com.mochyy.mochymusic.utils.AppProxy
+import com.mochyy.mochymusic.utils.DeviceHealth
+import com.mochyy.mochymusic.utils.DeviceHealthPolicy
 import com.mochyy.mochymusic.utils.rememberEnumPreference
 import com.mochyy.mochymusic.utils.rememberPreference
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 // settings > app behaviour: the app itself, its network and your library; playback and the player's looks have their own pages now
@@ -117,8 +127,18 @@ private fun larpItems(): List<SettingsItem> {
 @Composable
 private fun generalItems(): List<SettingsItem> {
     val context = LocalContext.current
+    val defaultRamOptimize = remember(context) { DeviceHealth.defaultRamOptimize(context) }
+    val (ramOptimize, onRamOptimize) = rememberPreference(RamOptimizeKey, defaultValue = defaultRamOptimize)
+    val (thermalOptimize, onThermalOptimize) = rememberPreference(ThermalOptimizeKey, defaultValue = false)
     val (noticeHidden, onNoticeHidden) = rememberPreference(HideUpdateNoticeKey, defaultValue = false)
     val (hideDescriptions, onHideDescriptions) = rememberPreference(HideSettingsDescriptionsKey, defaultValue = true)
+    var ramStatus by remember(context) { mutableStateOf(DeviceHealth.ramLine(context)) }
+    LaunchedEffect(context) {
+        while (true) {
+            ramStatus = DeviceHealth.ramLine(context)
+            delay(5_000L)
+        }
+    }
     // the launch check's notification reads its own switch, so it follows this one too
     val setNoticeHidden = { hidden: Boolean ->
         onNoticeHidden(hidden)
@@ -126,6 +146,50 @@ private fun generalItems(): List<SettingsItem> {
     }
     return listOf(
         languageItem(),
+        switchItem(
+            key = "Optimize RAM usage",
+            title = stringResource(R.string.settings_ram_optimize),
+            description = stringResource(R.string.settings_ram_optimize_desc),
+            detail = "${stringResource(R.string.settings_ram_optimize_detail)}\n\n$ramStatus",
+            icon = rememberVectorPainter(Icons.Rounded.Memory),
+            checked = ramOptimize,
+            onCheckedChange = onRamOptimize,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.settings_ram_free)) },
+            highlightKey = "Free app RAM",
+            searchText = stringResource(R.string.settings_ram_free),
+            descriptionText = stringResource(R.string.settings_ram_free_desc),
+            detail = "${stringResource(R.string.settings_ram_free_desc)}\n\n$ramStatus",
+            icon = painterResource(R.drawable.cached),
+            iconShape = CircleShape,
+            onClick = {
+                val released = DeviceHealth.freeAppMemory()
+                ramStatus = DeviceHealth.ramLine(context)
+                Toast.makeText(
+                    context,
+                    context.getString(R.string.settings_ram_free_done, DeviceHealthPolicy.formatBytes(released)),
+                    Toast.LENGTH_SHORT,
+                ).show()
+            },
+            trailingContent = {
+                Icon(
+                    painter = painterResource(R.drawable.navigate_next),
+                    contentDescription = null,
+                    tint = Color.White.copy(alpha = 0.5f),
+                    modifier = Modifier.size(20.dp),
+                )
+            },
+        ),
+        switchItem(
+            key = "Optimize device heat",
+            title = stringResource(R.string.settings_thermal_optimize),
+            description = stringResource(R.string.settings_thermal_optimize_desc),
+            detail = stringResource(R.string.settings_thermal_optimize_detail),
+            icon = rememberVectorPainter(Icons.Rounded.Thermostat),
+            checked = thermalOptimize,
+            onCheckedChange = onThermalOptimize,
+        ),
         switchItem(
             key = "Disable App Updates notice",
             title = stringResource(R.string.settings_updates_notice),

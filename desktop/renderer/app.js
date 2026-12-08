@@ -179,9 +179,9 @@ document.querySelectorAll('[data-open]').forEach((btn) => {
 ;(async function boot() {
   try {
     const info = await window.mochy.version()
-    $('about-ver').textContent = `Mochy Xbibz desktop ${info.version} · ${info.identity}`
+    $('about-ver').textContent = `TimeSic Desktop ${info.version} · ${info.identity}`
   } catch {
-    $('about-ver').textContent = 'Mochy Xbibz desktop'
+    $('about-ver').textContent = 'TimeSic Desktop'
   }
   setStatus('Memuat beranda…')
   try {

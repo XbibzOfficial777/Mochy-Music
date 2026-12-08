@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> **TimeSic** is the Xbibz-branded fork of [Mochy Music by realidkroo](https://github.com/realidkroo/Mochy-Music). It keeps Mochy's open-source music-player foundation and adds Liquid Glass and other Bibz improvements. Current TimeSic builds use package ID `mochi.bibz.app`, separate from official Mochy's `com.mochyy.mochymusic`, so both can be installed side by side. TimeSic uses the Xbibz release key; back up before migrating from older Bibz builds released before `.19`.
+> **TimeSic** is the Xbibz-branded fork of [Mochy Music by realidkroo](https://github.com/realidkroo/Mochy-Music). It keeps Mochy's open-source music-player foundation and adds Liquid Glass and other Xbibz improvements. TimeSic 1.0.0 uses application ID `id.xbibz.timesic`, a new package identity separate from earlier Bibz builds (`mochi.bibz.app`) and official Mochy (`com.mochyy.mochymusic`). Android installs it separately and does not transfer private app data or sign-in sessions; use the old app's export/import features to migrate supported data. TimeSic uses its own Xbibz release key.
 
 > Some upstream regional resource folders currently contain only English template strings. The Bibz branch omits those templates so existing translations can fall back to their base language instead of being masked; real regional translations can be restored when available.
 
@@ -9,28 +9,25 @@
 
 <div align="center">
 
-  <sub>What is TimeSic? A sleek, open-source Android music player based on Mochy Music by realidkroo, with Liquid Glass and other Xbibz additions. Still in beta, so please expect some bugs :)</sub>
+  <sub>TimeSic is a free, open-source Android music player based on Mochy Music by realidkroo, with Liquid Glass and other Xbibz additions.</sub>
   <br/>
 <p align="center">
-<a href="https://trendshift.io/repositories/305501?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-305501" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/305501" alt="realidkroo%2FMochy-Music | Trendshift" width="250" height="55"/>
-</a>
-
 <br/>
 <p align="center">
 
-<a href="https://github.com/realidkroo/mochy-music/releases">
-    <img src="https://shieldcn.dev/github/downloads/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=fab387" alt="Downloads">
+<a href="https://github.com/XbibzOfficial777/TimeSic/releases">
+    <img src="https://shieldcn.dev/github/downloads/XbibzOfficial777/TimeSic.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=fab387" alt="Downloads">
 </a>
-  <a href="https://github.com/realidkroo/mochy-music/stargazers">
-    <img src="https://shieldcn.dev/github/stars/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=f9e2af" alt="Stars">
+  <a href="https://github.com/XbibzOfficial777/TimeSic/stargazers">
+    <img src="https://shieldcn.dev/github/stars/XbibzOfficial777/TimeSic.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=f9e2af" alt="Stars">
   </a>
-  <a href="https://github.com/realidkroo/mochy-music/network/members">
-    <img src="https://shieldcn.dev/github/forks/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=89b4fa" alt="Forks">
-      <a href="https://github.com/realidkroo/mochy-music/releases">
+  <a href="https://github.com/XbibzOfficial777/TimeSic/network/members">
+    <img src="https://shieldcn.dev/github/forks/XbibzOfficial777/TimeSic.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=89b4fa" alt="Forks">
+      <a href="https://github.com/XbibzOfficial777/TimeSic/releases">
     <img src="https://shieldcn.dev/badge/Android-8.0%2B-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=android&logoColor=94e2d5" alt="Android 8.0+">
   </a>
-  <a href="https://github.com/realidkroo/mochy-music/releases/latest">
-    <img src="https://shieldcn.dev/github/release/realidkroo/mochy-music.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=cba6f7" alt="Release">
+  <a href="https://github.com/XbibzOfficial777/TimeSic/releases/latest">
+    <img src="https://shieldcn.dev/github/release/XbibzOfficial777/TimeSic.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=cba6f7" alt="Release">
   </a>
   <a href="https://www.figma.com/board/NWTElXRZ21LaaJotjuOe8D/Untitled?node-id=0-1&t=bMsq80RJXYybjXsh-1">
     <img src="https://shieldcn.dev/badge/Roadmap-View-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=b4befe" alt="Roadmap">
@@ -45,18 +42,18 @@
 
 
 > [!WARNING]
-> This app still on beta!, expect some bugs! reporting it will be useful too!!!
+> TimeSic 1.0.0 is the first stable release under the new application ID. It installs separately from older Bibz/Mochy packages; export supported data before switching because private app data does not move automatically.
 
 ---
 
 ## Hhhh-how to install? :3
 
-1. On your phone, open the [latest TimeSic release](https://github.com/XbibzOfficial777/Mochy-Music/releases/latest). For the original app instead, use the [official Mochy releases](https://github.com/realidkroo/mochy-music/releases).
-2. Download the `.apk` that matches your phone. If you are not sure, pick **arm64**, that is almost every phone from the last 8 years. The **universal** one works everywhere but is bigger.
-3. Open the downloaded file. Android will ask you to allow installs from your browser or file manager, say yes (you can turn it off again after).
-4. Open TimeSic. You are done; no account is needed to start listening.
+1. On your phone, open the [latest TimeSic release](https://github.com/XbibzOfficial777/TimeSic/releases/latest). For the original app instead, use the [official Mochy releases](https://github.com/realidkroo/mochy-music/releases).
+2. Download the `.apk` that matches your phone. If you are not sure, pick **arm64**, which covers almost every recent phone. The **universal** one works more widely but is larger.
+3. Open the downloaded file. Android will ask you to allow installs from your browser or file manager; allow it, then turn the permission off again if you prefer.
+4. Open TimeSic. No account is needed to start listening.
 
-To update a current Bibz install, install the newer Bibz APK over it. Current TimeSic (`mochi.bibz.app`) and official Mochy (`com.mochyy.mochymusic`) are separate apps and do not update one another. Older Bibz installs from before `.19` used the previous package ID; back up data before migrating.
+TimeSic 1.0.0 (`id.xbibz.timesic`) is a new Android package. It does not update earlier Bibz (`mochi.bibz.app`) or official Mochy (`com.mochyy.mochymusic`) installs, and Android will not automatically move private data, settings, downloads, or sign-in sessions. Export supported data from the old app, install TimeSic, import the export, and sign in again. Shared files stay on the device but may need to be selected again.
 
 > [!TIP]
 > Only download TimeSic APKs from the releases page of this repo. A random mediafire or telegram link could be a modified app, and then your logins would not be safe, pls avoid those
@@ -143,8 +140,8 @@ You only need this if you want to change the code. If you just want to use the a
 
 ### Steps
 ```bash
-git clone https://github.com/realidkroo/mochy-music.git
-cd mochy-music
+git clone https://github.com/XbibzOfficial777/TimeSic.git
+cd TimeSic
 ```
 
 1. Open the folder in Android Studio once and let it finish syncing. This also creates `local.properties` with your SDK path.
@@ -168,7 +165,7 @@ Handy options (see `./build.sh --help` for all of them):
 | `./build.sh -fd --release` | F-Droid flavor, without the self-update permission |
 | `./build.sh -k` | stops stuck Gradle builds |
 
-Use **debug** while you are playing around, it builds much much faster. A debug build installs next to the real app (`mochi.bibz.app.debug`), so it will not touch your normal install, but it is also a bit slower to run.
+Use **debug** while you are playing around; it builds much faster. A debug build installs next to TimeSic (`id.xbibz.timesic.debug`), so it will not touch your normal install, but it is a bit slower to run.
 
 ### Optional keys
 TimeSic builds fine without these, only the matching feature is switched off. Put them in `local.properties` (it is never committed):
@@ -185,7 +182,7 @@ Never commit your keys. Libre.fm works without any key.
 - `Unresolved reference` or Hilt errors that make no sense: delete the `build/` folders and `.gradle/` and build again.
 - Stuck or weird Gradle: `./build.sh -k`, then try again.
 - Wrong Java: make sure Gradle uses JDK 21 (Android Studio → Settings → Build Tools → Gradle → Gradle JDK).
-- Still stuck? Open an [issue](https://github.com/realidkroo/mochy-music/issues) with the error text.
+- Still stuck? Open an [issue](https://github.com/XbibzOfficial777/TimeSic/issues) with the error text.
 
 Want to send a fix? Read [CONTRIBUTING](.github/CONTRIBUTING.md) first.
 

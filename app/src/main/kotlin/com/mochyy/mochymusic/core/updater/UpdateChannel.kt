@@ -8,9 +8,14 @@ enum class UpdateChannel { Release, Nightly }
 
 private const val KeyUpdateChannel = "update_channel"
 
-// a nightly is marked when it's built, or carries a fourth number in its version (8.3.2.4)
+// An opt-in pre-release uses -pre.N; nightly builds may also carry a fourth numeric segment.
+internal fun isNightlyVersion(version: String, isNightlyBuild: Boolean): Boolean {
+    val parsed = parseFullVersion(version)
+    return isNightlyBuild || parsed.preRelease != null || parsed.nightly > 0
+}
+
 val installedIsNightly: Boolean by lazy {
-    BuildConfig.IS_NIGHTLY || parseFullVersion(BuildConfig.VERSION_NAME).nightly > 0
+    isNightlyVersion(BuildConfig.VERSION_NAME, BuildConfig.IS_NIGHTLY)
 }
 
 // a nightly build starts out on the nightly channel, everything else on release, until someone switches

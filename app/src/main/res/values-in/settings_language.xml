@@ -45,7 +45,7 @@
     <string name="playback_keep_playing_detail">Lanjutkan pemutaran di latar belakang saat aplikasi dihapus dari daftar terbaru</string>
     <string name="playback_mix_other_apps">Putar bersama aplikasi lain</string>
     <string name="playback_mix_other_apps_desc">Tetap putar saat aplikasi lain mengeluarkan suara</string>
-    <string name="playback_mix_other_apps_detail">Mochy tidak berhenti saat video, game, atau aplikasi musik lain mulai diputar, dan tidak menghentikan mereka juga. Musik tetap dijeda saat ada panggilan telepon dan lanjut lagi setelah panggilan selesai.</string>
+    <string name="playback_mix_other_apps_detail">TimeSic tidak berhenti saat video, game, atau aplikasi musik lain mulai diputar, dan tidak menghentikan mereka juga. Musik tetap dijeda saat ada panggilan telepon dan lanjut lagi setelah panggilan selesai.</string>
     <string name="playback_save_state">Simpan keadaan terakhir pemutar</string>
     <string name="playback_save_state_desc">Jika nonaktif, lagu yang telah diputar akan dihapus saat aplikasi ditutup</string>
     <string name="playback_save_state_detail">Jika dinonaktifkan, lagu yang telah diputar akan dihapus saat aplikasi ditutup</string>
@@ -102,8 +102,8 @@
     <string name="customise_swipe_down_anywhere">Geser ke bawah di mana saja untuk menutup</string>
     <string name="customise_swipe_down_anywhere_desc">Kalau mati, hanya dari bagian atas pemutar dan sampulnya</string>
     <!-- Retained Bibz strings for older settings and translations. -->
-    <string name="playback_hifi_desc">Filter Mochy mengubah laju sampel lagu agar sesuai dengan speaker</string>
-    <string name="playback_hifi_detail">Sebagian besar lagu menggunakan 44,1 kHz sedangkan ponsel memutar pada 48 kHz, sehingga perlu dikonversi. Saat aktif, Mochy menggunakan filter berkualitas tinggi sendiri (datar hingga 20 kHz, redaman 120 dB, float 32-bit), bukan menyerahkannya ke ponsel. Fitur ini bekerja pada speaker dan jack headphone. Bluetooth dan USB tidak diubah: laju Bluetooth tidak dapat dibaca dengan andal, sedangkan USB memiliki passthrough. Fitur ini sedikit menambah penggunaan baterai.</string>
+    <string name="playback_hifi_desc">Filter TimeSic mengubah laju sampel lagu agar sesuai dengan speaker</string>
+    <string name="playback_hifi_detail">Sebagian besar lagu menggunakan 44,1 kHz sedangkan ponsel memutar pada 48 kHz, sehingga perlu dikonversi. Saat aktif, TimeSic menggunakan filter berkualitas tinggi sendiri (datar hingga 20 kHz, redaman 120 dB, float 32-bit), bukan menyerahkannya ke ponsel. Fitur ini bekerja pada speaker dan jack headphone. Bluetooth dan USB tidak diubah: laju Bluetooth tidak dapat dibaca dengan andal, sedangkan USB memiliki passthrough. Fitur ini sedikit menambah penggunaan baterai.</string>
     <string name="playback_hires_desc">Pertahankan detail penuh lagu 24-bit sebagai float 32-bit</string>
     <string name="playback_hires_detail">Kirim lagu hi-res ke speaker sebagai float 32-bit, bukan dipotong menjadi 16-bit. Fitur ini hanya aktif jika equalizer, Audio FX, Crossmix, fade berlapis, haptik, lewati bagian hening, dan perubahan kecepatan dimatikan karena fitur-fitur tersebut bekerja dalam 16-bit. Jika salah satunya diaktifkan, lagu tetap diputar dalam 16-bit dengan semua efek.</string>
     <string name="playback_output">Keluaran</string>

@@ -20,8 +20,14 @@ object DeviceHealthPolicy {
     const val WIDGET_TICK_SAVING_MS = 2_500L
     const val WIDGET_TICK_COOL_MS = 5_000L
 
+    // Enough headroom for a nominal 4 GB device's reported usable RAM, without catching 6 GB phones.
+    const val RAM_OPTIMIZE_DEFAULT_MAX_BYTES = 9L * 512L * 1024L * 1024L
+
     /** PowerManager.THERMAL_STATUS_MODERATE */
     const val THERMAL_MODERATE = 2
+
+    fun defaultRamOptimize(totalMemBytes: Long, lowRamDevice: Boolean): Boolean =
+        lowRamDevice || (totalMemBytes > 0L && totalMemBytes <= RAM_OPTIMIZE_DEFAULT_MAX_BYTES)
 
     fun coilMaxSizePercent(ramOptimize: Boolean): Double =
         if (ramOptimize) COIL_MEMORY_OPTIMIZED else COIL_MEMORY_NORMAL
@@ -42,9 +48,22 @@ object DeviceHealthPolicy {
     fun suppressHaptics(thermalCool: Boolean, thermalStatus: Int): Boolean =
         thermalCool && thermalStatus >= THERMAL_MODERATE
 
-    fun aggressiveTrim(ramOptimize: Boolean, trimLevel: Int): Boolean {
-        if (!ramOptimize) return trimLevel >= 20 // UI_HIDDEN
-        return trimLevel >= 10 // running moderate or worse, or UI hidden
+    /**
+     * Target for Coil's decoded-art cache. Keep half on foreground pressure so a visible
+     * screen is less likely to thrash and decode the same covers again; trim harder once
+     * the UI is hidden, and clear only when Android says the process is in the background.
+     * Numeric ComponentCallbacks2 levels: RUNNING_LOW=10, RUNNING_CRITICAL=15,
+     * UI_HIDDEN=20, BACKGROUND=40.
+     */
+    fun coilTrimTargetBytes(currentSize: Long, ramOptimize: Boolean, trimLevel: Int): Long? {
+        if (currentSize <= 0L) return null
+        return when {
+            trimLevel >= 40 -> 0L
+            trimLevel >= 20 -> currentSize / if (ramOptimize) 8L else 4L
+            trimLevel >= 15 -> currentSize / if (ramOptimize) 4L else 2L
+            trimLevel >= 10 -> currentSize - (currentSize / if (ramOptimize) 2L else 4L)
+            else -> null
+        }
     }
 
     fun ramUsedBytes(totalMem: Long, availMem: Long): Long =

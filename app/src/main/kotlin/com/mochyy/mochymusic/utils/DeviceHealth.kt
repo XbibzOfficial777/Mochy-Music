@@ -50,27 +50,27 @@ object DeviceHealth {
     fun attach(context: Context, scope: CoroutineScope) {
         val application = context.applicationContext
         app = application
-        ramOptimize = application.dataStore.get(RamOptimizeKey, false)
+        val defaultRamOptimize = defaultRamOptimize(application)
+        ramOptimize = application.dataStore.get(RamOptimizeKey, defaultRamOptimize)
         thermalOptimize = application.dataStore.get(ThermalOptimizeKey, false)
         readThermalStatus()
         registerThermalListener(application)
         scope.launch(Dispatchers.IO) {
             application.dataStore.data
-                .map { it[RamOptimizeKey] ?: false }
+                .map { it[RamOptimizeKey] ?: defaultRamOptimize }
                 .distinctUntilChanged()
                 .collect { on ->
                     ramOptimize = on
-                    if (on) trimImageMemory(aggressive = true)
+                    // Let visible image painters keep their decoded art, but evict half the cache.
+                    // Clearing the entire cache here made a settings toggle cause a cover-decode hitch.
+                    if (on) trimImageMemory(retainFraction = 0.5)
                 }
         }
         scope.launch(Dispatchers.IO) {
             application.dataStore.data
                 .map { it[ThermalOptimizeKey] ?: false }
                 .distinctUntilChanged()
-                .collect { on ->
-                    thermalOptimize = on
-                    if (on) trimImageMemory(aggressive = false)
-                }
+                .collect { on -> thermalOptimize = on }
         }
     }
 
@@ -83,6 +83,17 @@ object DeviceHealth {
     val allowHeavyVisuals: Boolean
         get() = DeviceHealthPolicy.allowHeavyVisuals(thermalOptimize)
 
+    /** RAM saving is the default on low-memory and 4 GB-class phones unless the user chose otherwise. */
+    fun defaultRamOptimize(context: Context): Boolean {
+        val manager = context.applicationContext.getSystemService<ActivityManager>() ?: return false
+        val lowRamDevice = manager.isLowRamDevice
+        val info = ActivityManager.MemoryInfo()
+        return runCatching {
+            manager.getMemoryInfo(info)
+            DeviceHealthPolicy.defaultRamOptimize(info.totalMem, lowRamDevice)
+        }.getOrDefault(lowRamDevice)
+    }
+
     fun widgetIntervalMs(): Long =
         DeviceHealthPolicy.widgetIntervalMs(ramOptimize, thermalOptimize)
 
@@ -91,10 +102,10 @@ object DeviceHealth {
     fun coilMaxSizePercent(): Double = DeviceHealthPolicy.coilMaxSizePercent(ramOptimize)
 
     fun onTrimMemory(level: Int) {
-        if (!DeviceHealthPolicy.aggressiveTrim(ramOptimize, level)) return
-        // Numeric ComponentCallbacks2 levels: RUNNING_LOW=10, COMPLETE=80 (named fields are deprecated).
-        val aggressive = ramOptimize && level >= 10
-        trimImageMemory(aggressive = aggressive || level >= 80)
+        val ctx = app ?: return
+        val cache = SingletonImageLoader.get(ctx).memoryCache ?: return
+        val target = DeviceHealthPolicy.coilTrimTargetBytes(cache.size, ramOptimize, level) ?: return
+        cache.trimToSize(target)
     }
 
     /**
@@ -146,11 +157,10 @@ object DeviceHealth {
         )
     }
 
-    private fun trimImageMemory(aggressive: Boolean) {
+    private fun trimImageMemory(retainFraction: Double) {
         val ctx = app ?: return
         val cache = SingletonImageLoader.get(ctx).memoryCache ?: return
-        val target = if (aggressive) 0L else cache.maxSize / 4
-        cache.trimToSize(target)
+        cache.trimToSize((cache.size * retainFraction).toLong())
     }
 
     private fun readThermalStatus() {
@@ -168,9 +178,6 @@ object DeviceHealth {
         val pm = context.getSystemService<PowerManager>() ?: return
         val listener = PowerManager.OnThermalStatusChangedListener { status ->
             thermalStatus = status
-            if (DeviceHealthPolicy.suppressHaptics(thermalOptimize, status)) {
-                trimImageMemory(aggressive = false)
-            }
         }
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

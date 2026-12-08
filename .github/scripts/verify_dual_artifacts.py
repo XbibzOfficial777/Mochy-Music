@@ -39,16 +39,16 @@ def main() -> None:
             raise ValueError(f"Expected one {package} APK, found {matching}")
         apk = matching[0]
         data = json.loads((directory / f"metadata-{package}.json").read_text())
-        if data.get("abi") != package or data.get("applicationId") != "mochi.bibz.app":
+        if data.get("abi") != package or data.get("applicationId") != "id.xbibz.timesic":
             raise ValueError(f"Invalid {package} metadata")
         if data.get("signerSha256", "").lower() != trusted_certificate:
-            raise ValueError(f"{package} signing certificate is not the trusted Bibz release key")
+            raise ValueError(f"{package} signing certificate is not the trusted TimeSic release key")
         if data.get("minSdk") != 24 or data.get("targetSdk") != 37 or data.get("debuggable") is not False:
             raise ValueError(f"Invalid SDK or debuggable metadata for {package}")
         version = data.get("versionName", "")
-        if not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z._+-]*", version):
-            raise ValueError(f"Invalid version name for {package}")
-        if apk.name != f"Mochy-Music-v{version}-{package}-gms.apk":
+        if not re.fullmatch(r"\d+\.\d+\.\d+(?:-pre(?:\.\d+)?)?", version):
+            raise ValueError(f"Invalid TimeSic SemVer for {package}")
+        if apk.name != f"TimeSic-v{version}-{package}-gms.apk":
             raise ValueError(f"{package} APK filename does not match its embedded version")
         if args.tag and args.tag != f"v{version}":
             raise ValueError(f"Tag {args.tag} does not match version {version}")
