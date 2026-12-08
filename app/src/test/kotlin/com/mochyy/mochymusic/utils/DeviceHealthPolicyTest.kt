@@ -49,7 +49,7 @@ class DeviceHealthPolicyTest {
     fun trimsDecodedArtWithoutClearOrVisibleScreenThrash() {
         assertEquals(500L, DeviceHealthPolicy.coilTrimTargetBytes(1_000, true, 10))
         assertEquals(750L, DeviceHealthPolicy.coilTrimTargetBytes(1_000, false, 10))
-        assertEquals(500L, DeviceHealthPolicy.coilTrimTargetBytes(1_000, true, 15))
+        assertEquals(250L, DeviceHealthPolicy.coilTrimTargetBytes(1_000, true, 15))
         assertEquals(250L, DeviceHealthPolicy.coilTrimTargetBytes(1_000, false, 20))
         assertEquals(125L, DeviceHealthPolicy.coilTrimTargetBytes(1_000, true, 20))
         assertEquals(0L, DeviceHealthPolicy.coilTrimTargetBytes(1_000, false, 40))
