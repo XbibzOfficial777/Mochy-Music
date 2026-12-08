@@ -3,12 +3,8 @@
 
 > Some upstream regional resource folders currently contain only English template strings. The Bibz branch omits those templates so existing translations can fall back to their base language instead of being masked; real regional translations can be restored when available.
 
-<img width="1799" height="927" alt="fdb" src="https://github.com/user-attachments/assets/98652d23-a7cd-4c6f-945e-96a85273f61f" />
+<img width="3571" height="1834" alt="BeautyPlus_20261208184726968_save" src="https://github.com/user-attachments/assets/f961ff89-cb4c-4515-a242-77155d8ac51f" />
 
-<div align="center">
-
-  <sub>What is Mochy Music? its a sleek modern cool music player for android, open source, packed with features and doesn’t collect ur data >_< !! oh and, still in beta! so please expect some bug :)</sub>
-  <br/>
 <p align="center">
 <a href="https://trendshift.io/repositories/305501?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-305501" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/305501" alt="realidkroo%2FMochy-Music | Trendshift" width="250" height="55"/>
 </a>
