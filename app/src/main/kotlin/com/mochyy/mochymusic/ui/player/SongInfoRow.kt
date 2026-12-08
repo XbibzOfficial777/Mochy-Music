@@ -65,6 +65,8 @@ import androidx.compose.foundation.layout.width
 import com.mochyy.mochymusic.constants.ShowFormatBadgeKey
 import com.mochyy.mochymusic.constants.ShowFormatSampleRateKey
 import com.mochyy.mochymusic.utils.rememberPreference
+import com.mochyy.mochymusic.ui.component.ChromeTheme
+import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.RemoteFocus
 
 @Composable
@@ -104,6 +106,7 @@ fun SongInfoRow(
     /** Where the side button goes as a page opens (into the page's button column, or behind the chevron). */
     sideLayer: (androidx.compose.ui.graphics.GraphicsLayerScope.() -> Unit)? = null,
     onSidePositioned: (androidx.compose.ui.geometry.Rect) -> Unit = {},
+    glassState: GlassState? = null,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val trackInfo by playerConnection.uiState.trackInfo.collectAsState()
@@ -225,6 +228,7 @@ fun SongInfoRow(
                     },
                     hasShadow = false,
                     modifier = sidePlaced.likeButtonTarget(likeBurst, LikeSlot.PLAYER),
+                    glassState = glassState,
                 )
             } else {
                 PressScaleActionButton(
@@ -234,12 +238,14 @@ fun SongInfoRow(
                     onClick = { onSideAction(sideAction) },
                     hasShadow = false,
                     modifier = sidePlaced,
+                    glassState = glassState,
                 )
             }
             RowChevron(
                 open = isExpandMenuOpen,
                 hidden = hideChevron,
                 onClick = onToggleExpandMenu,
+                glassState = glassState,
                 modifier = Modifier
                     .onGloballyPositioned { coords ->
                         onChevronPositioned(coords.boundsInRoot())
@@ -253,7 +259,13 @@ fun SongInfoRow(
 
 // the chevron on its own, so its menu opening and its colour fade recompose this button and nothing around it
 @Composable
-private fun RowChevron(open: () -> Boolean, hidden: () -> Boolean, onClick: () -> Unit, modifier: Modifier) {
+private fun RowChevron(
+    open: () -> Boolean,
+    hidden: () -> Boolean,
+    onClick: () -> Unit,
+    glassState: GlassState?,
+    modifier: Modifier,
+) {
     val isOpen = open()
     val arrowRotation by animateFloatAsState(
         targetValue = if (isOpen) 180f else 0f,
@@ -286,7 +298,8 @@ private fun RowChevron(open: () -> Boolean, hidden: () -> Boolean, onClick: () -
             scaleX = arrowScale
             scaleY = arrowScale
             alpha = if (isOpen || hidden()) 0f else 1f
-        }
+        },
+        glassState = glassState,
     )
 }
 
@@ -437,6 +450,7 @@ fun PressScaleActionButton(
     badgeText: String? = null,
     hasShadow: Boolean = false,
     size: androidx.compose.ui.unit.Dp = 34.dp,
+    glassState: GlassState? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -445,6 +459,7 @@ fun PressScaleActionButton(
         animationSpec = spring(dampingRatio = 0.54f, stiffness = 720f),
         label = "pressScaleActionButton"
     )
+    val useGlass = glassState != null && ChromeTheme.liquidGlass
 
     // The tap is taken on a box that holds still; the press only shrinks what's drawn inside it.
     // With the click on the shrinking layer, its bounds shrank under a resting finger, and on
@@ -473,8 +488,15 @@ fun PressScaleActionButton(
                         else Modifier
                     )
                     .clip(CircleShape)
-                    .background(containerColor)
+                    .then(if (useGlass) Modifier else Modifier.background(containerColor))
             ) {
+                if (useGlass) {
+                    LiquidGlassControlSurface(
+                        state = glassState,
+                        tint = containerColor,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
 
                 if (boldIcon) {
                     androidx.compose.foundation.Image(

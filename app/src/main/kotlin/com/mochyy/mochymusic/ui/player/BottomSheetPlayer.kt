@@ -1196,9 +1196,14 @@ private fun PlayerSheet(
                                 queueOpen = showQueue,
                                 onQueue = { if (showQueue) transition.close() else transition.open(PlayerPage.QUEUE) },
                                 modifier = transportModifier,
+                                glassState = morphingGlassState,
                             )
                         } else {
-                            PlayerTransportRow(modifier = transportModifier, flagshipGlyph = isTurntable)
+                            PlayerTransportRow(
+                                modifier = transportModifier,
+                                flagshipGlyph = isTurntable,
+                                glassState = morphingGlassState,
+                            )
                         }
                     },
                     compactTransport = { transportModifier ->
@@ -1209,9 +1214,14 @@ private fun PlayerSheet(
                                 onQueue = { if (showQueue) transition.close() else transition.open(PlayerPage.QUEUE) },
                                 compact = true,
                                 modifier = transportModifier,
+                                glassState = morphingGlassState,
                             )
                         } else {
-                            PlayerTransportRow(modifier = transportModifier, flagshipGlyph = isTurntable)
+                            PlayerTransportRow(
+                                modifier = transportModifier,
+                                flagshipGlyph = isTurntable,
+                                glassState = morphingGlassState,
+                            )
                         }
                     },
                     bottom = { barModifier ->
@@ -1544,6 +1554,7 @@ private fun PlayerSheet(
                             // Only while the sheet is up: during a slide the title's root position
                             // moves every frame, and the header morph that reads it recomposed with
                             // it. Its place on the sheet itself doesn't change.
+                            glassState = morphingGlassState,
                             onTitlePositioned = { if (state.isExpanded && !isTurntable) songInfoSourceRect = it },
                             onChevronPositioned = { if (!isTurntable) chevronButtonRect = it },
                             isExpandMenuOpen = { showExpandMenu },
@@ -1800,10 +1811,15 @@ private fun PlayerSheet(
                         queueOpen = showQueue,
                         onQueue = { if (showQueue) transition.close() else transition.open(PlayerPage.QUEUE) },
                         modifier = transportModifier,
+                        glassState = morphingGlassState,
                     )
                     }
                 } else {
-                    PlayerTransportRow(modifier = transportModifier, flagshipGlyph = isTurntable)
+                    PlayerTransportRow(
+                        modifier = transportModifier,
+                        flagshipGlyph = isTurntable,
+                        glassState = morphingGlassState,
+                    )
                 }
             }
 

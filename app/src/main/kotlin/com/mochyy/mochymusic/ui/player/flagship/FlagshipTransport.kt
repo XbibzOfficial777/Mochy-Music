@@ -57,7 +57,9 @@ import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.FlagshipTransportLayout
 import com.mochyy.mochymusic.extensions.toggleRepeatMode
+import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.tapOrHold
+import com.mochyy.mochymusic.ui.player.LiquidGlassControlSurface
 import com.mochyy.mochymusic.ui.player.HoldFastFactor
 import com.mochyy.mochymusic.ui.player.HoldSlowFactor
 import com.mochyy.mochymusic.ui.player.HoldSpeed
@@ -95,6 +97,7 @@ fun FlagshipTransportRow(
     onQueue: () -> Unit = {},
     // tighter sizing for compact landscape columns so buttons never collide
     compact: Boolean = false,
+    glassState: GlassState? = null,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val transportState by playerConnection.uiState.transportState.collectAsState()
@@ -120,105 +123,119 @@ fun FlagshipTransportRow(
         val threeTouch = minOf(if (compact) 50.dp else ButtonTouch, maxWidth * 0.27f).coerceAtLeast(36.dp)
         val fiveSkipTouch = minOf(if (compact) 42.dp else TenSkipTouch, maxWidth * 0.145f).coerceAtLeast(32.dp)
         val fiveOuterTouch = minOf(if (compact) 40.dp else 56.dp, maxWidth * 0.145f).coerceAtLeast(32.dp)
-        when (layout) {
-            FlagshipTransportLayout.THREE -> {
-                SlotRow(ThreeCentres) {
-                    SkipButton(
-                        shapes = shapes, unit = unit, backwards = true,
-                        enabled = transportState.canSkipPrevious,
-                        onClick = playerConnection::seekToPrevious,
-                        onHoldStart = { holdSpeed.start(HoldSlowFactor) },
-                        onHoldEnd = holdSpeed::end,
-                        holdLabel = "0.5×", holdPulseMs = 900L,
-                        description = stringResource(R.string.flagship_previous),
-                        touch = threeTouch,
-                    )
-                    PlayButton(
-                        shapes = shapes, unit = unit, playing = transportState.isPlaying, ended = ended,
-                        circle = false, onClick = onPlayPause, touch = threeTouch,
-                    )
-                    SkipButton(
-                        shapes = shapes, unit = unit, backwards = false,
-                        enabled = transportState.canSkipNext,
-                        onClick = playerConnection::seekToNext,
-                        onHoldStart = { holdSpeed.start(HoldFastFactor) },
-                        onHoldEnd = holdSpeed::end,
-                        holdLabel = "2×", holdPulseMs = 420L,
-                        description = stringResource(R.string.flagship_next),
-                        touch = threeTouch,
-                    )
-                }
-            }
-            FlagshipTransportLayout.TEN_SECONDS, FlagshipTransportLayout.QUEUE_REPEAT -> {
-                val skipUnit = unit
-                val circle = (unit * TenCircle).coerceAtMost(maxWidth * 0.19f)
-                val playPad = minOf(if (compact) 6.dp else 14.dp, maxWidth * 0.025f)
-                SlotRow(TenCentres) {
-                    if (layout == FlagshipTransportLayout.TEN_SECONDS) {
-                        TenSecondsButton(
-                            forward = false,
-                            iconSize = DpSize(unit * TenIconWidth, unit * TenIconHeight),
-                            onClick = {
-                                val player = playerConnection.player
-                                playerConnection.seekTo((player.currentPosition - TenSecondsMs).coerceAtLeast(0L))
-                            },
-                            description = stringResource(R.string.flagship_back_ten),
-                            touch = fiveOuterTouch,
+        val circle = (unit * TenCircle).coerceAtMost(maxWidth * 0.19f)
+        val playPad = minOf(if (compact) 6.dp else 14.dp, maxWidth * 0.025f)
+        val rowHeight = if (layout == FlagshipTransportLayout.THREE) {
+            threeTouch
+        } else {
+            maxOf(fiveOuterTouch, fiveSkipTouch, circle + playPad)
+        }
+        val trayWidth = if (layout == FlagshipTransportLayout.THREE) maxWidth * 0.86f else maxWidth * 0.96f
+
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth()) {
+            LiquidGlassControlSurface(
+                state = glassState,
+                shape = RoundedCornerShape(rowHeight / 2f),
+                modifier = Modifier.width(trayWidth).height(rowHeight),
+            )
+            when (layout) {
+                FlagshipTransportLayout.THREE -> {
+                    SlotRow(ThreeCentres) {
+                        SkipButton(
+                            shapes = shapes, unit = unit, backwards = true,
+                            enabled = transportState.canSkipPrevious,
+                            onClick = playerConnection::seekToPrevious,
+                            onHoldStart = { holdSpeed.start(HoldSlowFactor) },
+                            onHoldEnd = holdSpeed::end,
+                            holdLabel = "0.5×", holdPulseMs = 900L,
+                            description = stringResource(R.string.flagship_previous),
+                            touch = threeTouch,
                         )
-                    } else {
-                        QueueButton(
-                            active = queueOpen,
-                            iconSize = DpSize(unit * QueueIconSize, unit * QueueIconSize),
-                            onClick = onQueue,
-                            description = stringResource(R.string.flagship_queue),
-                            touch = fiveOuterTouch,
+                        PlayButton(
+                            shapes = shapes, unit = unit, playing = transportState.isPlaying, ended = ended,
+                            circle = false, onClick = onPlayPause, touch = threeTouch,
+                        )
+                        SkipButton(
+                            shapes = shapes, unit = unit, backwards = false,
+                            enabled = transportState.canSkipNext,
+                            onClick = playerConnection::seekToNext,
+                            onHoldStart = { holdSpeed.start(HoldFastFactor) },
+                            onHoldEnd = holdSpeed::end,
+                            holdLabel = "2×", holdPulseMs = 420L,
+                            description = stringResource(R.string.flagship_next),
+                            touch = threeTouch,
                         )
                     }
-                    SkipButton(
-                        shapes = shapes, unit = skipUnit, backwards = true,
-                        enabled = transportState.canSkipPrevious,
-                        onClick = playerConnection::seekToPrevious,
-                        onHoldStart = { holdSpeed.start(HoldSlowFactor) },
-                        onHoldEnd = holdSpeed::end,
-                        holdLabel = "0.5×", holdPulseMs = 900L,
-                        description = stringResource(R.string.flagship_previous),
-                        touch = fiveSkipTouch,
-                    )
-                    PlayButton(
-                        shapes = shapes, unit = unit,
-                        playing = transportState.isPlaying, ended = ended,
-                        circle = true, circleSize = circle, onClick = onPlayPause, touch = circle + playPad,
-                    )
-                    SkipButton(
-                        shapes = shapes, unit = skipUnit, backwards = false,
-                        enabled = transportState.canSkipNext,
-                        onClick = playerConnection::seekToNext,
-                        onHoldStart = { holdSpeed.start(HoldFastFactor) },
-                        onHoldEnd = holdSpeed::end,
-                        holdLabel = "2×", holdPulseMs = 420L,
-                        description = stringResource(R.string.flagship_next),
-                        touch = fiveSkipTouch,
-                    )
-                    if (layout == FlagshipTransportLayout.TEN_SECONDS) {
-                        TenSecondsButton(
-                            forward = true,
-                            iconSize = DpSize(unit * TenIconWidth, unit * TenIconHeight),
-                            onClick = {
-                                val player = playerConnection.player
-                                val duration = player.duration.takeIf { it > 0L } ?: Long.MAX_VALUE
-                                playerConnection.seekTo((player.currentPosition + TenSecondsMs).coerceAtMost(duration))
-                            },
-                            description = stringResource(R.string.flagship_forward_ten),
-                            touch = fiveOuterTouch,
+                }
+                FlagshipTransportLayout.TEN_SECONDS, FlagshipTransportLayout.QUEUE_REPEAT -> {
+                    val skipUnit = unit
+                    SlotRow(TenCentres) {
+                        if (layout == FlagshipTransportLayout.TEN_SECONDS) {
+                            TenSecondsButton(
+                                forward = false,
+                                iconSize = DpSize(unit * TenIconWidth, unit * TenIconHeight),
+                                onClick = {
+                                    val player = playerConnection.player
+                                    playerConnection.seekTo((player.currentPosition - TenSecondsMs).coerceAtLeast(0L))
+                                },
+                                description = stringResource(R.string.flagship_back_ten),
+                                touch = fiveOuterTouch,
+                            )
+                        } else {
+                            QueueButton(
+                                active = queueOpen,
+                                iconSize = DpSize(unit * QueueIconSize, unit * QueueIconSize),
+                                onClick = onQueue,
+                                description = stringResource(R.string.flagship_queue),
+                                touch = fiveOuterTouch,
+                            )
+                        }
+                        SkipButton(
+                            shapes = shapes, unit = skipUnit, backwards = true,
+                            enabled = transportState.canSkipPrevious,
+                            onClick = playerConnection::seekToPrevious,
+                            onHoldStart = { holdSpeed.start(HoldSlowFactor) },
+                            onHoldEnd = holdSpeed::end,
+                            holdLabel = "0.5×", holdPulseMs = 900L,
+                            description = stringResource(R.string.flagship_previous),
+                            touch = fiveSkipTouch,
                         )
-                    } else {
-                        RepeatButton(
-                            repeatMode = transportState.repeatMode,
-                            iconSize = DpSize(unit * RepeatIconWidth, unit * RepeatIconHeight),
-                            onClick = playerConnection.player::toggleRepeatMode,
-                            description = stringResource(R.string.flagship_repeat),
-                            touch = fiveOuterTouch,
+                        PlayButton(
+                            shapes = shapes, unit = unit,
+                            playing = transportState.isPlaying, ended = ended,
+                            circle = true, circleSize = circle, onClick = onPlayPause, touch = circle + playPad,
                         )
+                        SkipButton(
+                            shapes = shapes, unit = skipUnit, backwards = false,
+                            enabled = transportState.canSkipNext,
+                            onClick = playerConnection::seekToNext,
+                            onHoldStart = { holdSpeed.start(HoldFastFactor) },
+                            onHoldEnd = holdSpeed::end,
+                            holdLabel = "2×", holdPulseMs = 420L,
+                            description = stringResource(R.string.flagship_next),
+                            touch = fiveSkipTouch,
+                        )
+                        if (layout == FlagshipTransportLayout.TEN_SECONDS) {
+                            TenSecondsButton(
+                                forward = true,
+                                iconSize = DpSize(unit * TenIconWidth, unit * TenIconHeight),
+                                onClick = {
+                                    val player = playerConnection.player
+                                    val duration = player.duration.takeIf { it > 0L } ?: Long.MAX_VALUE
+                                    playerConnection.seekTo((player.currentPosition + TenSecondsMs).coerceAtMost(duration))
+                                },
+                                description = stringResource(R.string.flagship_forward_ten),
+                                touch = fiveOuterTouch,
+                            )
+                        } else {
+                            RepeatButton(
+                                repeatMode = transportState.repeatMode,
+                                iconSize = DpSize(unit * RepeatIconWidth, unit * RepeatIconHeight),
+                                onClick = playerConnection.player::toggleRepeatMode,
+                                description = stringResource(R.string.flagship_repeat),
+                                touch = fiveOuterTouch,
+                            )
+                        }
                     }
                 }
             }

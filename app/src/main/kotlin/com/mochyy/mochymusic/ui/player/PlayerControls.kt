@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -53,6 +54,7 @@ import com.mochyy.mochymusic.LocalPlayerConnection
 import com.mochyy.mochymusic.R
 import com.mochyy.mochymusic.constants.PlayerHorizontalPadding
 import com.mochyy.mochymusic.extensions.togglePlayPause
+import com.mochyy.mochymusic.ui.component.GlassState
 import com.mochyy.mochymusic.ui.component.tapOrHold
 import com.mochyy.mochymusic.ui.player.flagship.AnimatedPlayGlyph
 import com.mochyy.mochymusic.ui.player.flagship.AnimatedSkipGlyph
@@ -116,6 +118,7 @@ fun PlayerTransportRow(
     modifier: Modifier = Modifier,
     // the flagship's animated buttons, for the turntable when this row shows over its pages; the classic keeps its own
     flagshipGlyph: Boolean = false,
+    glassState: GlassState? = null,
 ) {
     val playerConnection = LocalPlayerConnection.current ?: return
     val transportState by playerConnection.uiState.transportState.collectAsState()
@@ -141,37 +144,58 @@ fun PlayerTransportRow(
     }
 
     if (buttonStyle != com.mochyy.mochymusic.ui.component.ButtonStyle.DEFAULT) {
-        com.mochyy.mochymusic.ui.component.PlayerTransportButtons(
-            style = buttonStyle,
-            isPlaying = transportState.isPlaying,
-            canSkipPrevious = transportState.canSkipPrevious,
-            canSkipNext = transportState.canSkipNext,
-            onPrevious = playerConnection::seekToPrevious,
-            onPlayPause = {
-                if (transportState.playbackState == Player.STATE_ENDED) {
-                    playerConnection.player.seekTo(0, 0)
-                    playerConnection.player.playWhenReady = true
-                } else {
-                    playerConnection.player.playWhenReady = !playerConnection.player.playWhenReady
-                }
-            },
-            onNext = playerConnection::seekToNext,
-            hold = hold,
-            colors = com.mochyy.mochymusic.ui.component.TransportColors(
-                accent = palette.accent,
-                onAccent = palette.onAccent,
-                container = palette.container,
-                onContainer = palette.onContainer,
-            ),
-            modifier = modifier.padding(horizontal = PlayerHorizontalPadding),
-        )
+        BoxWithConstraints(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = PlayerHorizontalPadding),
+            contentAlignment = Alignment.Center,
+        ) {
+            val trayHeight = 72.dp
+            val preferredWidth = if (buttonStyle == com.mochyy.mochymusic.ui.component.ButtonStyle.M3_EXPRESSIVE) 332.dp else 276.dp
+            val trayWidth = preferredWidth.coerceAtMost(maxWidth)
+            Box(
+                modifier = Modifier.width(trayWidth).height(trayHeight),
+                contentAlignment = Alignment.Center,
+            ) {
+                LiquidGlassControlSurface(
+                    state = glassState,
+                    shape = RoundedCornerShape(trayHeight / 2f),
+                    modifier = Modifier.fillMaxSize(),
+                )
+                com.mochyy.mochymusic.ui.component.PlayerTransportButtons(
+                    style = buttonStyle,
+                    isPlaying = transportState.isPlaying,
+                    canSkipPrevious = transportState.canSkipPrevious,
+                    canSkipNext = transportState.canSkipNext,
+                    onPrevious = playerConnection::seekToPrevious,
+                    onPlayPause = {
+                        if (transportState.playbackState == Player.STATE_ENDED) {
+                            playerConnection.player.seekTo(0, 0)
+                            playerConnection.player.playWhenReady = true
+                        } else {
+                            playerConnection.player.playWhenReady = !playerConnection.player.playWhenReady
+                        }
+                    },
+                    onNext = playerConnection::seekToNext,
+                    hold = hold,
+                    colors = com.mochyy.mochymusic.ui.component.TransportColors(
+                        accent = palette.accent,
+                        onAccent = palette.onAccent,
+                        container = palette.container,
+                        onContainer = palette.onContainer,
+                    ),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
         return
     }
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = PlayerHorizontalPadding)
+            .padding(horizontal = PlayerHorizontalPadding),
+        contentAlignment = Alignment.Center,
     ) {
         // Fixed 74dp buttons look right at the default display size and shrink into the layout at
         // smaller ones, where the same dp covers a smaller share of a now-wider viewport. Sized
@@ -181,55 +205,66 @@ fun PlayerTransportRow(
         val iconSize = buttonSize * 0.73f
         val gap = (maxWidth * 0.09f).coerceIn(22.dp, 40.dp)
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth()
+        val glassRowWidth = (buttonSize * 3f + gap * 2f + 18.dp).coerceAtMost(maxWidth)
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.width(glassRowWidth).height(buttonSize),
         ) {
-            AnimatedPressScaleSkipButton(
-                icon = R.drawable.avd_skip_previous,
-                onClick = playerConnection::seekToPrevious,
-                enabled = transportState.canSkipPrevious,
-                tint = Color.White,
-                iconSize = iconSize,
-                onHoldStart = hold.onPreviousHoldStart,
-                onHoldEnd = hold.onHoldEnd,
-                holdLabel = "0.5\u00D7",
-                holdPulseMs = 900L,
-                flagshipGlyph = flagshipGlyph,
-                modifier = Modifier.size(buttonSize)
+            LiquidGlassControlSurface(
+                state = glassState,
+                shape = RoundedCornerShape(buttonSize / 2f),
+                modifier = Modifier.fillMaxSize(),
             )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                AnimatedPressScaleSkipButton(
+                    icon = R.drawable.avd_skip_previous,
+                    onClick = playerConnection::seekToPrevious,
+                    enabled = transportState.canSkipPrevious,
+                    tint = Color.White,
+                    iconSize = iconSize,
+                    onHoldStart = hold.onPreviousHoldStart,
+                    onHoldEnd = hold.onHoldEnd,
+                    holdLabel = "0.5\u00D7",
+                    holdPulseMs = 900L,
+                    flagshipGlyph = flagshipGlyph,
+                    modifier = Modifier.size(buttonSize),
+                )
 
-            AnimatedPressScalePlayPauseButton(
-                isPlaying = transportState.isPlaying,
-                playbackState = transportState.playbackState,
-                onClick = {
-                    if (transportState.playbackState == Player.STATE_ENDED) {
-                        playerConnection.player.seekTo(0, 0)
-                        playerConnection.player.playWhenReady = true
-                    } else {
-                        playerConnection.togglePlayPause()
-                    }
-                },
-                tint = Color.White,
-                iconSize = iconSize,
-                flagshipGlyph = flagshipGlyph,
-                modifier = Modifier.size(buttonSize)
-            )
+                AnimatedPressScalePlayPauseButton(
+                    isPlaying = transportState.isPlaying,
+                    playbackState = transportState.playbackState,
+                    onClick = {
+                        if (transportState.playbackState == Player.STATE_ENDED) {
+                            playerConnection.player.seekTo(0, 0)
+                            playerConnection.player.playWhenReady = true
+                        } else {
+                            playerConnection.togglePlayPause()
+                        }
+                    },
+                    tint = Color.White,
+                    iconSize = iconSize,
+                    flagshipGlyph = flagshipGlyph,
+                    modifier = Modifier.size(buttonSize),
+                )
 
-            AnimatedPressScaleSkipButton(
-                icon = R.drawable.avd_skip_next,
-                onClick = playerConnection::seekToNext,
-                enabled = transportState.canSkipNext,
-                tint = Color.White,
-                iconSize = iconSize,
-                onHoldStart = hold.onNextHoldStart,
-                onHoldEnd = hold.onHoldEnd,
-                holdLabel = "2\u00D7",
-                holdPulseMs = 420L,
-                flagshipGlyph = flagshipGlyph,
-                modifier = Modifier.size(buttonSize)
-            )
+                AnimatedPressScaleSkipButton(
+                    icon = R.drawable.avd_skip_next,
+                    onClick = playerConnection::seekToNext,
+                    enabled = transportState.canSkipNext,
+                    tint = Color.White,
+                    iconSize = iconSize,
+                    onHoldStart = hold.onNextHoldStart,
+                    onHoldEnd = hold.onHoldEnd,
+                    holdLabel = "2\u00D7",
+                    holdPulseMs = 420L,
+                    flagshipGlyph = flagshipGlyph,
+                    modifier = Modifier.size(buttonSize),
+                )
+            }
         }
     }
 }

@@ -573,7 +573,7 @@ class MainActivity : ComponentActivity() {
         // The picker saves both keys in one transaction.
         val appTheme by rememberEnumPreference(
             com.mochyy.mochymusic.constants.AppThemeKey,
-            com.mochyy.mochymusic.constants.AppTheme.FROSTED,
+            com.mochyy.mochymusic.constants.AppTheme.LIQUID_GLASS,
         )
         // Official look modules can temporarily change PureBlackKey. Respect that override;
         // the selected Bibz glass theme returns when the module restores the user's setting.
@@ -1280,9 +1280,9 @@ class MainActivity : ComponentActivity() {
                                                 val previousRouteIndex = tabOwnership.indexOf(initialState, stack)
 
                                                 if (currentRouteIndex == -1 || currentRouteIndex >= previousRouteIndex)
-                                                    slideInHorizontally(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it / 8 } + fadeIn(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                                                    slideInHorizontally(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationSlide) { it / 8 } + fadeIn(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationFade)
                                                 else
-                                                    slideInHorizontally(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { -it / 8 } + fadeIn(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                                                    slideInHorizontally(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationSlide) { -it / 8 } + fadeIn(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationFade)
                                             }
                                         },
 
@@ -1293,9 +1293,9 @@ class MainActivity : ComponentActivity() {
                                                 val targetRouteIndex = tabOwnership.indexOf(targetState, stack)
 
                                                 if (targetRouteIndex == -1 || targetRouteIndex >= currentRouteIndex)
-                                                    slideOutHorizontally(tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { -it / 8 } + fadeOut(tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                                                    slideOutHorizontally(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationSlide) { -it / 8 } + fadeOut(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationFade)
                                                 else
-                                                    slideOutHorizontally(tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it / 8 } + fadeOut(tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                                                    slideOutHorizontally(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationSlide) { it / 8 } + fadeOut(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationFade)
                                             }
                                         },
 
@@ -1306,9 +1306,9 @@ class MainActivity : ComponentActivity() {
                                                 val previousRouteIndex = tabOwnership.indexOf(initialState, stack)
 
                                                 if (previousRouteIndex != -1 && previousRouteIndex < currentRouteIndex)
-                                                    slideInHorizontally(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it / 8 } + fadeIn(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                                                    slideInHorizontally(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationSlide) { it / 8 } + fadeIn(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationFade)
                                                 else
-                                                    slideInHorizontally(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { -it / 8 } + fadeIn(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                                                    slideInHorizontally(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationSlide) { -it / 8 } + fadeIn(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationFade)
                                             }
                                         },
 
@@ -1319,9 +1319,9 @@ class MainActivity : ComponentActivity() {
                                                 val targetRouteIndex = tabOwnership.indexOf(targetState, stack)
 
                                                 if (currentRouteIndex != -1 && currentRouteIndex < targetRouteIndex)
-                                                    slideOutHorizontally(tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { -it / 8 } + fadeOut(tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                                                    slideOutHorizontally(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationSlide) { -it / 8 } + fadeOut(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationFade)
                                                 else
-                                                    slideOutHorizontally(tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it / 8 } + fadeOut(tween(200, easing = androidx.compose.animation.core.FastOutSlowInEasing))
+                                                    slideOutHorizontally(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationSlide) { it / 8 } + fadeOut(com.mochyy.mochymusic.ui.utils.AppMotion.NavigationFade)
                                             }
                                         },
                                         modifier = Modifier.weight(1f)

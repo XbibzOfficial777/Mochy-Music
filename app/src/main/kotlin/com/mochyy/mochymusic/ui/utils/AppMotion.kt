@@ -10,9 +10,12 @@ import android.provider.Settings
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableFloatStateOf
@@ -46,20 +49,24 @@ object AppMotion {
     }
 
     /*
-     * Named springs the UI is allowed to use. A one-off spring in a composable is how a motion
-     * "wasn't defined": it can't be tuned from here and it won't follow the same feel as the rest
-     * of the player. Damping around 0.85 (almost no bounce) and a moderate stiffness: alive, not
-     * snappy, not floaty.
+     * Shared motion tokens: a little more give than a critically damped snap, without a long,
+     * rubbery wobble. Keep controls, scenes, and navigation on a related rhythm.
      */
-    /** a thumb or a highlight sliding across a control */
-    val Slide = spring<Float>(dampingRatio = 0.86f, stiffness = 380f)
-    val SlideDp = spring<Dp>(dampingRatio = 0.86f, stiffness = 380f)
+    /** a thumb or a highlight gliding across a control */
+    val Slide = spring<Float>(dampingRatio = 0.82f, stiffness = 320f)
+    val SlideDp = spring<Dp>(dampingRatio = 0.82f, stiffness = 320f)
     /** two full-screen looks swapping (Music ↔ Video) */
-    val Scene = spring<Float>(dampingRatio = 0.9f, stiffness = 240f)
+    val Scene = spring<Float>(dampingRatio = 0.86f, stiffness = 220f)
     /** a control appearing or settling */
-    val Appear = spring<Float>(dampingRatio = 0.9f, stiffness = 520f)
-    /** press scale, slightly snappier so the finger feels it */
-    val Press = spring<Float>(dampingRatio = 0.72f, stiffness = 900f)
+    val Appear = spring<Float>(dampingRatio = 0.86f, stiffness = 420f)
+    /** press scale down: immediate but not abrupt */
+    val PressDown = spring<Float>(dampingRatio = 0.92f, stiffness = 1_050f)
+    /** release: quick with a small, controlled rebound */
+    val Press = spring<Float>(dampingRatio = 0.62f, stiffness = 800f)
+
+    /** consistent page movement for the app's top-level navigation */
+    val NavigationSlide = tween<IntOffset>(durationMillis = 300, easing = FastOutSlowInEasing)
+    val NavigationFade = tween<Float>(durationMillis = 240, easing = FastOutSlowInEasing)
 
     // keeps android's animator duration scale in step, the way compose's own scale did before we replaced it
     fun followSystemScale(context: Context): ContentObserver {

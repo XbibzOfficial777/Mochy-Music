@@ -339,7 +339,7 @@ private fun ColumnScope.AboutSheetContent(
     Box(Modifier.fillMaxWidth()) {
         // zero-size layout places the spinning ring behind the top icon without pushing the column down
         VersionRing(
-            text = "MOCHY $installed",
+            text = "${context.getString(R.string.app_name)} $installed",
             scrollProgress = { scrollState.value / ringScrollRangePx },
             modifier =
                 Modifier
@@ -396,7 +396,7 @@ private fun ColumnScope.AboutSheetContent(
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "Mochy Music | $installed",
+                    text = "${context.getString(R.string.app_name)} | $installed",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.4).sp,
@@ -439,7 +439,7 @@ private fun ColumnScope.AboutSheetContent(
                     .padding(horizontal = 18.dp, vertical = 16.dp),
             ) {
                 Text(
-                    text = "Mochy Music is a music app but\nkinda cool.",
+                    text = "TimeSic is a music app built on Mochy Music by realidkroo.\nA little different, and still open source.",
                     fontSize = 15.sp,
                     lineHeight = 19.sp,
                     fontWeight = FontWeight.Bold,
@@ -473,7 +473,7 @@ private fun ColumnScope.AboutSheetContent(
                         .padding(horizontal = 18.dp, vertical = 14.dp),
                 ) {
                     Text(
-                        text = "Xbibz fork of Mochy Music $upstream",
+                        text = "TimeSic · Xbibz fork of Mochy Music $upstream",
                         fontSize = 15.sp,
                         lineHeight = 19.sp,
                         fontWeight = FontWeight.Bold,

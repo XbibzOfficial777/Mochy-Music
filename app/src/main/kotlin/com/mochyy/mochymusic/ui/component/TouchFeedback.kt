@@ -3,7 +3,6 @@
 package com.mochyy.mochymusic.ui.component
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.clickable
@@ -27,6 +26,7 @@ import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.mochyy.mochymusic.ui.utils.AppMotion
 import kotlinx.coroutines.launch
 
 /** the pressed row from the Figma: #1E1E1E on the black pages, and the same lift on any darker colour */
@@ -186,14 +186,14 @@ fun Modifier.pressBounce(
             when (interaction) {
                 is PressInteraction.Press -> {
                     pressed++
-                    launch { scale.animateTo(pressedScale, spring(dampingRatio = 1f, stiffness = 1600f)) }
+                    launch { scale.animateTo(pressedScale, AppMotion.PressDown) }
                 }
                 is PressInteraction.Release, is PressInteraction.Cancel -> {
                     pressed = (pressed - 1).coerceAtLeast(0)
                     if (pressed == 0) {
                         launch {
                             if (scale.value > pressedScale + 0.03f) scale.animateTo(pressedScale, tween(70))
-                            scale.animateTo(1f, spring(dampingRatio = 0.38f, stiffness = 520f))
+                            scale.animateTo(1f, AppMotion.Press)
                         }
                     }
                 }

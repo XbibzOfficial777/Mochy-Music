@@ -384,7 +384,7 @@ fun Modifier.liquidTabIndicator(state: LiquidTabState, tabCount: Int): Modifier 
             null
         } else {
             val (topLeft, dropSize, alpha) = geometry
-            lensEffect(
+            liquidLensEffect(
                 topLeft = topLeft,
                 dropSize = dropSize,
                 magnify = (RestMagnify + (LiftedMagnify - RestMagnify) * state.lift.value) * alpha,
@@ -491,7 +491,7 @@ private object LensShader {
 }
 
 @RequiresApi(33)
-private fun lensEffect(
+internal fun liquidLensEffect(
     topLeft: Offset,
     dropSize: Size,
     magnify: Float,

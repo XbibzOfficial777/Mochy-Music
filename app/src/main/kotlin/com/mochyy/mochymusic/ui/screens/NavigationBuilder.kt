@@ -72,6 +72,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable as navigationComposable
 import androidx.navigation.compose.dialog
+import com.mochyy.mochymusic.ui.utils.AppMotion
 import com.mochyy.mochymusic.ui.utils.motionEnter
 import com.mochyy.mochymusic.ui.utils.motionExit
 import androidx.navigation.navArgument
@@ -169,7 +170,7 @@ private fun libraryReturnFrom(route: String?): androidx.compose.animation.EnterT
     if (route.opensFromCover()) {
         scaleIn(HomeReturnEase, initialScale = 0.92f) + fadeIn(HomeReturnEase, initialAlpha = 0.45f)
     } else {
-        fadeIn(tween(150))
+        fadeIn(AppMotion.NavigationFade)
     }
 
 private typealias NavEnter =
@@ -227,7 +228,7 @@ fun NavGraphBuilder.navigationBuilder(
             if (initialState.destination.route.opensFromCover()) {
                 scaleIn(HomeReturnEase, initialScale = 0.92f) + fadeIn(HomeReturnEase, initialAlpha = 0.45f)
             } else {
-                fadeIn(tween(150))
+                fadeIn(AppMotion.NavigationFade)
             }
         },
     ) {

@@ -225,7 +225,7 @@ private fun ColumnScope.UpdateSheetContent(
     Box(Modifier.fillMaxWidth()) {
         // centred just inside the sheet's top-right corner so its edge cuts the ring off, no size of its own so it never pushes content around
         VersionRing(
-            text = "${appDisplayName("MOCHY", includePreRelease = includePreRelease)} $installed",
+            text = "${appDisplayName(context.getString(R.string.app_name), includePreRelease = includePreRelease)} $installed",
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .layout { measurable, constraints ->

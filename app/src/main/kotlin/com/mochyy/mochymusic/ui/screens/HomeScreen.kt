@@ -492,7 +492,7 @@ fun AllTimeHitsCard(
 }
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-private val HomeMarkWidth = 31.dp
+private val HomeMarkWidth = 38.dp
 private val HomeMarkHeight = 34.dp
 private val HomeTopBarRise = 16.dp
 
@@ -541,8 +541,8 @@ private fun HomeShell() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
-                contentDescription = "Mochy",
+                painter = painterResource(R.drawable.ic_timesic_mark),
+                contentDescription = stringResource(R.string.app_name),
                 tint = Color.White,
                 modifier = Modifier
                     .launchMarkTarget()
@@ -1844,8 +1844,8 @@ fun HomeScreen(
                     // it's also where the launch intro lands the splash mark
                     Box(contentAlignment = Alignment.CenterStart) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_mochy_mark),
-                            contentDescription = "Mochy",
+                            painter = painterResource(R.drawable.ic_timesic_mark),
+                            contentDescription = stringResource(R.string.app_name),
                             tint = Color.White,
                             modifier = Modifier
                                 .launchMarkTarget()
@@ -1928,6 +1928,13 @@ fun HomeScreen(
                 }
             }
         }
+
+
+        }
+    }
+    }
+}
+}
 
 
         }

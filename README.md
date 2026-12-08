@@ -1,13 +1,15 @@
 > [!IMPORTANT]
-> **Mochy Xbibz** is an independent fork of [Mochy Music](https://github.com/realidkroo/Mochy-Music). This branch builds **Mochy Xbibz**, including Liquid Glass and the other Bibz additions. The fork's `main` branch mirrors official Mochy; Bibz changes live on `mochy-xbibz`. Current Xbibz releases use package ID `mochi.bibz.app`, separate from upstream's `com.mochyy.mochymusic`, so both current apps can be installed side by side. Xbibz is signed with its own release key. Older Bibz releases before `.19` used the previous package ID; back up your data before migrating from one of those builds.
+> **TimeSic** is the Xbibz-branded fork of [Mochy Music by realidkroo](https://github.com/realidkroo/Mochy-Music). It keeps Mochy's open-source music-player foundation and adds Liquid Glass and other Bibz improvements. Current TimeSic builds use package ID `mochi.bibz.app`, separate from official Mochy's `com.mochyy.mochymusic`, so both can be installed side by side. TimeSic uses the Xbibz release key; back up before migrating from older Bibz builds released before `.19`.
 
 > Some upstream regional resource folders currently contain only English template strings. The Bibz branch omits those templates so existing translations can fall back to their base language instead of being masked; real regional translations can be restored when available.
 
-<img width="1799" height="927" alt="fdb" src="https://github.com/user-attachments/assets/98652d23-a7cd-4c6f-945e-96a85273f61f" />
+<p align="center">
+  <img src="docs/assets/timesic-banner.jpg" alt="TimeSic version 1.0.0 banner" width="100%" />
+</p>
 
 <div align="center">
 
-  <sub>What is Mochy Music? its a sleek modern cool music player for android, open source, packed with features and doesn’t collect ur data >_< !! oh and, still in beta! so please expect some bug :)</sub>
+  <sub>What is TimeSic? A sleek, open-source Android music player based on Mochy Music by realidkroo, with Liquid Glass and other Xbibz additions. Still in beta, so please expect some bugs :)</sub>
   <br/>
 <p align="center">
 <a href="https://trendshift.io/repositories/305501?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-305501" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/305501" alt="realidkroo%2FMochy-Music | Trendshift" width="250" height="55"/>
@@ -49,15 +51,15 @@
 
 ## Hhhh-how to install? :3
 
-1. On your phone, open the [latest Mochy Xbibz release](https://github.com/XbibzOfficial777/Mochy-Music/releases/latest). For the original app instead, use the [official Mochy releases](https://github.com/realidkroo/mochy-music/releases).
+1. On your phone, open the [latest TimeSic release](https://github.com/XbibzOfficial777/Mochy-Music/releases/latest). For the original app instead, use the [official Mochy releases](https://github.com/realidkroo/mochy-music/releases).
 2. Download the `.apk` that matches your phone. If you are not sure, pick **arm64**, that is almost every phone from the last 8 years. The **universal** one works everywhere but is bigger.
 3. Open the downloaded file. Android will ask you to allow installs from your browser or file manager, say yes (you can turn it off again after).
-4. Open Mochy Xbibz. You are done; no account is needed to start listening.
+4. Open TimeSic. You are done; no account is needed to start listening.
 
-To update a current Bibz install, install the newer Bibz APK over it. Current Mochy Xbibz (`mochi.bibz.app`) and official Mochy (`com.mochyy.mochymusic`) are separate apps and do not update one another. Older Bibz installs from before `.19` used the previous package ID; back up data before migrating.
+To update a current Bibz install, install the newer Bibz APK over it. Current TimeSic (`mochi.bibz.app`) and official Mochy (`com.mochyy.mochymusic`) are separate apps and do not update one another. Older Bibz installs from before `.19` used the previous package ID; back up data before migrating.
 
 > [!TIP]
-> Only download Mochy from the releases page of this repo. A random mediafire or telegram link could be a modified app, and then your logins would not be safe, pls avoid those
+> Only download TimeSic APKs from the releases page of this repo. A random mediafire or telegram link could be a modified app, and then your logins would not be safe, pls avoid those
 
 > [!BTW]
 > We support android 7 unofficially.
@@ -82,16 +84,16 @@ Q - Is it safe to log in? (read this before signing in)
 A - Tbh, you never have to log in to use this thing btw. Search, play, lyrics and downloads work without an account. Signing in is only for syncing your YouTube Music library, importing playlists from Spotify / Apple Music / Tidal, and Discord status
 
 **How the sign-in works**
-- Mochy opens the real login page of the service (for example accounts.google.com or open.spotify.com) inside the app. You type your password into **their** page, not into a Mochy form.
+- TimeSic opens the real login page of the service (for example accounts.google.com or open.spotify.com) inside the app. You type your password into **their** page, not into a TimeSic form.
 - After you log in, the app keeps the session token or cookie that the service gives out, so you stay signed in. Your password is not what gets saved.
-- That session stays on your phone, in the app's private storage. Mochy has no account system of its own and does not run a server that collects logins.
+- That session stays on your phone, in the app's private storage. TimeSic has no account system of its own and does not run a server that collects logins.
 - The tokens are meant to be used only to talk to the service you signed in to (for example Spotify's own site to read your playlists).
 - The app is open source under GPL-3.0 so you do not have to take my word for it, you can always read exactly what it does with them :)
 
 
 Q - Does this include Liquid Glass?
 
-A - The independent Mochy Xbibz fork does. It is a Bibz feature, not a claim that the official Mochy release includes it.
+A - TimeSic does. It is a feature of this Xbibz fork, not a claim that official Mochy includes it.
 
 
 Q - Monochrome/flac stream doesnt work
@@ -169,7 +171,7 @@ Handy options (see `./build.sh --help` for all of them):
 Use **debug** while you are playing around, it builds much much faster. A debug build installs next to the real app (`mochi.bibz.app.debug`), so it will not touch your normal install, but it is also a bit slower to run.
 
 ### Optional keys
-Mochy builds fine without these, only the matching feature is switched off. Put them in `local.properties` (it is never committed):
+TimeSic builds fine without these, only the matching feature is switched off. Put them in `local.properties` (it is never committed):
 
 ```properties
 LASTFM_API_KEY=...
@@ -199,12 +201,12 @@ Or read contribute.md there
 ---
 ## Disclaimer
 
-Mochy is an independent, unofficial project made for personal and educational use. It is provided as is, without warranty of any kind.
+TimeSic is an independent, unofficial fork of Mochy Music, made for personal and educational use. It is provided as is, without warranty of any kind.
 
-- Mochy is a fully open source project that is created purely for educationa and personal use. thats why, we dont sell this software, or monetize it. we do not have any intent to add commercial values in the future. thanks!
+- TimeSic is open-source software built on Mochy Music. It is created for educational and personal use; we do not sell or monetize it.
 - And were deeply respect the hardwork of artist musicians ajd contwnt creators. without them there is also no mochy: i strongly suggest that you, as user, subscribe to Apple music or youtube premium, to support the creators you listen. I do not intend to hurt creator with this app.
 - It is **not affiliated with, endorsed by, or sponsored by** YouTube, YouTube Music, Google, Spotify, Apple, Last.fm, Shazam, Discord or any other service it can connect to. All names, logos and brands belong to their respective owners.
-- Mochy does not host, store or distribute any music. Everything is fetched from third-party services when you ask for it, and those services can change or stop working at any time.
+- TimeSic does not host, store or distribute any music. Everything is fetched from third-party services when you ask for it, and those services can change or stop working at any time.
 - You are responsible for how you use the app, including the terms of service of the accounts and services you connect and the copyright laws where you live.
 - Importing from other services (Spotify, etc.) uses your own account. Don't share your login data or tokens with anyone.
 - Importing music MAY need your own account with its password. WE'RE NEVER see your password.
@@ -226,7 +228,7 @@ Mochy is an independent, unofficial project made for personal and educational us
 
 ---
 
-## Open source APIs mochy talks to!!
+## Open source APIs TimeSic talks to!!
 
 These are the open source apis and server we get gets its lyrics, streams and data from. They r free for everyone because of these good people, so go give them a star!
 

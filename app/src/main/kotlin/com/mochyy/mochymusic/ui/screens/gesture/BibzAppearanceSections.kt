@@ -47,7 +47,7 @@ internal fun BibzThemeSection() {
     val pureBlack by rememberPreference(PureBlackKey, defaultValue = false)
     val stored by rememberEnumPreference(
         AppThemeKey,
-        defaultValue = AppTheme.FROSTED,
+        defaultValue = AppTheme.LIQUID_GLASS,
     )
     // An official look module may temporarily change PureBlackKey. Show the effective look;
     // when that module restores the key the user's glass selection comes back automatically.
